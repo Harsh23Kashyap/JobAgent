@@ -1,0 +1,28 @@
+{
+  "resume_id": "sample_resume_f77bd277d1bb",
+  "full_name": "Bob Chen",
+  "email": "bob.chen@email.com",
+  "phone": "+1-555-1001",
+  "location": "San Francisco, CA",
+  "title": "Data Scientist",
+  "summary": "Experienced data scientist with 3 years in the industry.",
+  "total_years_experience": 3,
+  "experience_level": "mid",
+  "skills": [
+    "Python",
+    "Machine Learning",
+    "TensorFlow",
+    "SQL",
+    "Pandas"
+  ],
+  "certifications": [],
+  "education": "MS Data Science",
+  "remote_work_preference": "preferred",
+  "employment_type_preference": [],
+  "salary_expectation_min": 110000,
+  "salary_expectation_max": 165000,
+  "created_at": "2026-02-16T03:10:56.252073",
+  "updated_at": "2026-02-16T03:10:56.252074",
+  "extracted_data": null,
+  "confidence_score": null
+}

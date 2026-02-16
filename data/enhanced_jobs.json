@@ -1,0 +1,1442 @@
+[
+  {
+    "job_id": "job_001",
+    "title": "Software Engineer",
+    "company": "TechCorp",
+    "location": "Denver",
+    "required_experience": 3,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git",
+      "SQL"
+    ],
+    "description": "Join TechCorp as a Software Engineer to build innovative solutions that impact millions of users. We're looking for someone with 3+ years of experience who shares our values of innovation, fast_paced, competitive.",
+    "salary_range": "$59k-86k",
+    "salary_budget_min": 59850,
+    "salary_budget_max": 86450,
+    "benefits": [
+      "learning_budget",
+      "dental",
+      "mental_health_support",
+      "commuter_benefits",
+      "stock_options"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "innovation",
+      "fast_paced",
+      "competitive"
+    ],
+    "team_size": 10,
+    "growth_opportunities": [
+      "promotion_path",
+      "conference_budget",
+      "leadership_development",
+      "innovation_time"
+    ],
+    "training_budget_annual": 6754,
+    "nice_to_have_skills": [
+      "React",
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "JavaScript": "required",
+      "Git": "required",
+      "SQL": "nice_to_have",
+      "React": "nice_to_have",
+      "Docker": "required",
+      "AWS": "preferred"
+    },
+    "salary_flexibility_percent": 0.22963750508878586,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-12-20",
+    "start_date_flexibility_days": 46,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "aggressive"
+  },
+  {
+    "job_id": "job_002",
+    "title": "Senior Software Engineer",
+    "company": "StartupXYZ",
+    "location": "Los Angeles",
+    "required_experience": 4,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "React",
+      "SQL",
+      "Git"
+    ],
+    "description": "Lead technical initiatives at StartupXYZ as a Senior Software Engineer, mentoring team members and driving architectural decisions. We're looking for someone with 4+ years of experience who shares our values of growth, flexibility, learning.",
+    "salary_range": "$128k-185k",
+    "salary_budget_min": 128700,
+    "salary_budget_max": 185900,
+    "benefits": [
+      "parental_leave",
+      "401k_match",
+      "unlimited_pto",
+      "learning_budget",
+      "vision",
+      "health",
+      "mental_health_support",
+      "flexible_hours"
+    ],
+    "remote_work_policy": "fully_remote",
+    "company_culture": [
+      "growth",
+      "flexibility",
+      "learning"
+    ],
+    "team_size": 6,
+    "growth_opportunities": [
+      "mentorship_program",
+      "leadership_development",
+      "technical_track",
+      "innovation_time"
+    ],
+    "training_budget_annual": 2539,
+    "nice_to_have_skills": [
+      "TypeScript",
+      "Docker",
+      "Kubernetes",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "preferred",
+      "JavaScript": "nice_to_have",
+      "React": "nice_to_have",
+      "SQL": "preferred",
+      "Git": "preferred",
+      "TypeScript": "preferred",
+      "Docker": "required",
+      "Kubernetes": "nice_to_have",
+      "AWS": "nice_to_have"
+    },
+    "salary_flexibility_percent": 0.23769051836754407,
+    "experience_flexibility_years": 1,
+    "start_date_target": "2024-09-25",
+    "start_date_flexibility_days": 35,
+    "hiring_urgency": "low",
+    "negotiation_style": "flexible"
+  },
+  {
+    "job_id": "job_003",
+    "title": "Staff Software Engineer",
+    "company": "MegaTech Inc",
+    "location": "New York",
+    "required_experience": 9,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join MegaTech Inc as a Staff Software Engineer to make a significant impact on our products and engineering culture. We're looking for someone with 9+ years of experience who shares our values of stability, benefits, process.",
+    "salary_range": "$198k-287k",
+    "salary_budget_min": 198900,
+    "salary_budget_max": 287300,
+    "benefits": [
+      "parental_leave",
+      "flexible_hours",
+      "stock_options",
+      "commuter_benefits",
+      "vision",
+      "learning_budget",
+      "health",
+      "gym_membership"
+    ],
+    "remote_work_policy": "on_site",
+    "company_culture": [
+      "stability",
+      "benefits",
+      "process"
+    ],
+    "team_size": 13,
+    "growth_opportunities": [
+      "technical_track",
+      "conference_budget",
+      "innovation_time"
+    ],
+    "training_budget_annual": 6165,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "JavaScript": "required",
+      "Git": "preferred",
+      "Docker": "preferred",
+      "AWS": "required"
+    },
+    "salary_flexibility_percent": 0.14643728311239415,
+    "experience_flexibility_years": 1,
+    "start_date_target": "2024-08-27",
+    "start_date_flexibility_days": 22,
+    "hiring_urgency": "low",
+    "negotiation_style": "aggressive"
+  },
+  {
+    "job_id": "job_004",
+    "title": "Frontend Developer",
+    "company": "InnovateAI",
+    "location": "San Francisco",
+    "required_experience": 4,
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "CSS",
+      "HTML"
+    ],
+    "description": "Join InnovateAI as a Frontend Developer to make a significant impact on our products and engineering culture. We're looking for someone with 4+ years of experience who shares our values of innovation, collaboration, social_impact.",
+    "salary_range": "$119k-172k",
+    "salary_budget_min": 119700,
+    "salary_budget_max": 172900,
+    "benefits": [
+      "stock_options",
+      "vision",
+      "401k_match",
+      "unlimited_pto",
+      "learning_budget",
+      "dental"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "innovation",
+      "collaboration",
+      "social_impact"
+    ],
+    "team_size": 15,
+    "growth_opportunities": [
+      "conference_budget",
+      "mentorship_program",
+      "promotion_path"
+    ],
+    "training_budget_annual": 3481,
+    "nice_to_have_skills": [
+      "TypeScript",
+      "Vue.js",
+      "Angular"
+    ],
+    "skill_flexibility": {
+      "JavaScript": "required",
+      "React": "preferred",
+      "CSS": "preferred",
+      "HTML": "preferred",
+      "TypeScript": "preferred",
+      "Vue.js": "required",
+      "Angular": "preferred"
+    },
+    "salary_flexibility_percent": 0.15051465579464224,
+    "experience_flexibility_years": 2,
+    "start_date_target": "2024-05-20",
+    "start_date_flexibility_days": 38,
+    "hiring_urgency": "normal",
+    "negotiation_style": "standard"
+  },
+  {
+    "job_id": "job_005",
+    "title": "Backend Engineer",
+    "company": "CloudSolutions",
+    "location": "Los Angeles",
+    "required_experience": 4,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join CloudSolutions as a Backend Engineer to make a significant impact on our products and engineering culture. We're looking for someone with 4+ years of experience who shares our values of work_life_balance, mentorship, diversity.",
+    "salary_range": "$128k-185k",
+    "salary_budget_min": 128700,
+    "salary_budget_max": 185900,
+    "benefits": [
+      "flexible_hours",
+      "unlimited_pto",
+      "401k_match",
+      "learning_budget"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "work_life_balance",
+      "mentorship",
+      "diversity"
+    ],
+    "team_size": 15,
+    "growth_opportunities": [
+      "innovation_time",
+      "mentorship_program",
+      "leadership_development",
+      "cross_team_projects"
+    ],
+    "training_budget_annual": 8691,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "JavaScript": "required",
+      "Git": "nice_to_have",
+      "Docker": "preferred",
+      "AWS": "preferred"
+    },
+    "salary_flexibility_percent": 0.2476659690297366,
+    "experience_flexibility_years": 1,
+    "start_date_target": "2024-07-25",
+    "start_date_flexibility_days": 38,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "standard"
+  },
+  {
+    "job_id": "job_006",
+    "title": "Full Stack Developer",
+    "company": "DataDriven LLC",
+    "location": "Portland",
+    "required_experience": 3,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join DataDriven LLC as a Full Stack Developer to make a significant impact on our products and engineering culture. We're looking for someone with 3+ years of experience who shares our values of analytics, precision, growth.",
+    "salary_range": "$85k-123k",
+    "salary_budget_min": 85500,
+    "salary_budget_max": 123500,
+    "benefits": [
+      "stock_options",
+      "health",
+      "learning_budget",
+      "unlimited_pto",
+      "dental"
+    ],
+    "remote_work_policy": "fully_remote",
+    "company_culture": [
+      "analytics",
+      "precision",
+      "growth"
+    ],
+    "team_size": 7,
+    "growth_opportunities": [
+      "leadership_development",
+      "promotion_path"
+    ],
+    "training_budget_annual": 5247,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "JavaScript": "preferred",
+      "Git": "required",
+      "Docker": "nice_to_have",
+      "AWS": "required"
+    },
+    "salary_flexibility_percent": 0.2419619894517641,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-10-12",
+    "start_date_flexibility_days": 15,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "conservative"
+  },
+  {
+    "job_id": "job_007",
+    "title": "Machine Learning Engineer",
+    "company": "NextGen Systems",
+    "location": "Seattle",
+    "required_experience": 5,
+    "required_skills": [
+      "Python",
+      "Machine Learning",
+      "TensorFlow",
+      "SQL"
+    ],
+    "description": "Build cutting-edge AI/ML systems at NextGen Systems to solve complex business problems with data-driven solutions. We're looking for someone with 5+ years of experience who shares our values of innovation, autonomy, learning.",
+    "salary_range": "$168k-243k",
+    "salary_budget_min": 168480,
+    "salary_budget_max": 243360,
+    "benefits": [
+      "dental",
+      "unlimited_pto",
+      "401k_match",
+      "health",
+      "parental_leave",
+      "gym_membership",
+      "learning_budget"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "innovation",
+      "autonomy",
+      "learning"
+    ],
+    "team_size": 14,
+    "growth_opportunities": [
+      "conference_budget",
+      "mentorship_program",
+      "promotion_path",
+      "innovation_time"
+    ],
+    "training_budget_annual": 8358,
+    "nice_to_have_skills": [
+      "PyTorch",
+      "AWS",
+      "Docker",
+      "Kubernetes"
+    ],
+    "skill_flexibility": {
+      "Python": "required",
+      "Machine Learning": "preferred",
+      "TensorFlow": "nice_to_have",
+      "SQL": "nice_to_have",
+      "PyTorch": "preferred",
+      "AWS": "required",
+      "Docker": "required",
+      "Kubernetes": "required"
+    },
+    "salary_flexibility_percent": 0.1383885892655567,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-11-24",
+    "start_date_flexibility_days": 52,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "conservative"
+  },
+  {
+    "job_id": "job_008",
+    "title": "Data Scientist",
+    "company": "Global Dynamics",
+    "location": "Seattle",
+    "required_experience": 5,
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Machine Learning",
+      "Pandas"
+    ],
+    "description": "Unlock insights from data at Global Dynamics as a Data Scientist, building models and analytics that drive strategic decisions. We're looking for someone with 5+ years of experience who shares our values of diversity, collaboration, social_impact.",
+    "salary_range": "$161k-233k",
+    "salary_budget_min": 161460,
+    "salary_budget_max": 233220,
+    "benefits": [
+      "dental",
+      "health",
+      "401k_match",
+      "flexible_hours",
+      "learning_budget",
+      "parental_leave"
+    ],
+    "remote_work_policy": "on_site",
+    "company_culture": [
+      "diversity",
+      "collaboration",
+      "social_impact"
+    ],
+    "team_size": 3,
+    "growth_opportunities": [
+      "innovation_time",
+      "leadership_development"
+    ],
+    "training_budget_annual": 6288,
+    "nice_to_have_skills": [
+      "R",
+      "Tableau",
+      "Spark",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "preferred",
+      "SQL": "preferred",
+      "Machine Learning": "preferred",
+      "Pandas": "required",
+      "R": "preferred",
+      "Tableau": "required",
+      "Spark": "nice_to_have",
+      "AWS": "nice_to_have"
+    },
+    "salary_flexibility_percent": 0.10023465039000985,
+    "experience_flexibility_years": 1,
+    "start_date_target": "2024-06-19",
+    "start_date_flexibility_days": 40,
+    "hiring_urgency": "normal",
+    "negotiation_style": "conservative"
+  },
+  {
+    "job_id": "job_009",
+    "title": "DevOps Engineer",
+    "company": "Agile Works",
+    "location": "New York",
+    "required_experience": 6,
+    "required_skills": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Linux"
+    ],
+    "description": "Scale and optimize infrastructure at Agile Works as a DevOps Engineer, ensuring reliable and efficient systems. We're looking for someone with 6+ years of experience who shares our values of flexibility, innovation, work_life_balance.",
+    "salary_range": "$167k-241k",
+    "salary_budget_min": 167310,
+    "salary_budget_max": 241670,
+    "benefits": [
+      "gym_membership",
+      "mental_health_support",
+      "parental_leave",
+      "commuter_benefits",
+      "health",
+      "401k_match",
+      "flexible_hours",
+      "learning_budget"
+    ],
+    "remote_work_policy": "fully_remote",
+    "company_culture": [
+      "flexibility",
+      "innovation",
+      "work_life_balance"
+    ],
+    "team_size": 8,
+    "growth_opportunities": [
+      "technical_track",
+      "conference_budget",
+      "innovation_time",
+      "promotion_path",
+      "cross_team_projects"
+    ],
+    "training_budget_annual": 8802,
+    "nice_to_have_skills": [
+      "Terraform",
+      "Jenkins",
+      "Ansible"
+    ],
+    "skill_flexibility": {
+      "AWS": "required",
+      "Docker": "preferred",
+      "Kubernetes": "preferred",
+      "Linux": "preferred",
+      "Terraform": "required",
+      "Jenkins": "preferred",
+      "Ansible": "preferred"
+    },
+    "salary_flexibility_percent": 0.21350183896629357,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-03-12",
+    "start_date_flexibility_days": 48,
+    "hiring_urgency": "high",
+    "negotiation_style": "standard"
+  },
+  {
+    "job_id": "job_010",
+    "title": "Mobile Developer",
+    "company": "FutureTech",
+    "location": "Los Angeles",
+    "required_experience": 5,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join FutureTech as a Mobile Developer to make a significant impact on our products and engineering culture. We're looking for someone with 5+ years of experience who shares our values of innovation, learning, growth.",
+    "salary_range": "$94k-135k",
+    "salary_budget_min": 94050,
+    "salary_budget_max": 135850,
+    "benefits": [
+      "vision",
+      "dental",
+      "learning_budget",
+      "health",
+      "stock_options"
+    ],
+    "remote_work_policy": "fully_remote",
+    "company_culture": [
+      "innovation",
+      "learning",
+      "growth"
+    ],
+    "team_size": 8,
+    "growth_opportunities": [
+      "promotion_path",
+      "cross_team_projects",
+      "mentorship_program"
+    ],
+    "training_budget_annual": 4238,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "JavaScript": "preferred",
+      "Git": "nice_to_have",
+      "Docker": "preferred",
+      "AWS": "nice_to_have"
+    },
+    "salary_flexibility_percent": 0.13799706478039261,
+    "experience_flexibility_years": 2,
+    "start_date_target": "2024-06-10",
+    "start_date_flexibility_days": 36,
+    "hiring_urgency": "low",
+    "negotiation_style": "flexible"
+  },
+  {
+    "job_id": "job_011",
+    "title": "Product Manager",
+    "company": "TechCorp",
+    "location": "Denver",
+    "required_experience": 5,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Drive product strategy and execution at TechCorp, working closely with engineering and design teams. We're looking for someone with 5+ years of experience who shares our values of innovation, fast_paced, competitive.",
+    "salary_range": "$122k-176k",
+    "salary_budget_min": 122265,
+    "salary_budget_max": 176605,
+    "benefits": [
+      "flexible_hours",
+      "learning_budget",
+      "mental_health_support",
+      "unlimited_pto",
+      "vision",
+      "401k_match",
+      "gym_membership"
+    ],
+    "remote_work_policy": "on_site",
+    "company_culture": [
+      "innovation",
+      "fast_paced",
+      "competitive"
+    ],
+    "team_size": 9,
+    "growth_opportunities": [
+      "technical_track",
+      "cross_team_projects",
+      "leadership_development",
+      "conference_budget",
+      "promotion_path"
+    ],
+    "training_budget_annual": 5652,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "required",
+      "JavaScript": "nice_to_have",
+      "Git": "preferred",
+      "Docker": "required",
+      "AWS": "preferred"
+    },
+    "salary_flexibility_percent": 0.14406496285037484,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-04-11",
+    "start_date_flexibility_days": 56,
+    "hiring_urgency": "high",
+    "negotiation_style": "flexible"
+  },
+  {
+    "job_id": "job_012",
+    "title": "Engineering Manager",
+    "company": "StartupXYZ",
+    "location": "Austin",
+    "required_experience": 10,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join StartupXYZ as a Engineering Manager to make a significant impact on our products and engineering culture. We're looking for someone with 10+ years of experience who shares our values of growth, flexibility, learning.",
+    "salary_range": "$153k-221k",
+    "salary_budget_min": 153562,
+    "salary_budget_max": 221812,
+    "benefits": [
+      "unlimited_pto",
+      "learning_budget",
+      "health",
+      "mental_health_support",
+      "flexible_hours",
+      "vision",
+      "gym_membership"
+    ],
+    "remote_work_policy": "on_site",
+    "company_culture": [
+      "growth",
+      "flexibility",
+      "learning"
+    ],
+    "team_size": 9,
+    "growth_opportunities": [
+      "mentorship_program",
+      "technical_track"
+    ],
+    "training_budget_annual": 2550,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "JavaScript": "preferred",
+      "Git": "preferred",
+      "Docker": "preferred",
+      "AWS": "required"
+    },
+    "salary_flexibility_percent": 0.24291840944194118,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-12-22",
+    "start_date_flexibility_days": 42,
+    "hiring_urgency": "low",
+    "negotiation_style": "standard"
+  },
+  {
+    "job_id": "job_013",
+    "title": "Principal Engineer",
+    "company": "MegaTech Inc",
+    "location": "Denver",
+    "required_experience": 10,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join MegaTech Inc as a Principal Engineer to make a significant impact on our products and engineering culture. We're looking for someone with 10+ years of experience who shares our values of stability, benefits, process.",
+    "salary_range": "$171k-247k",
+    "salary_budget_min": 171000,
+    "salary_budget_max": 247000,
+    "benefits": [
+      "flexible_hours",
+      "commuter_benefits",
+      "health",
+      "vision",
+      "learning_budget",
+      "gym_membership"
+    ],
+    "remote_work_policy": "fully_remote",
+    "company_culture": [
+      "stability",
+      "benefits",
+      "process"
+    ],
+    "team_size": 11,
+    "growth_opportunities": [
+      "innovation_time",
+      "cross_team_projects",
+      "promotion_path",
+      "leadership_development"
+    ],
+    "training_budget_annual": 9483,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "JavaScript": "nice_to_have",
+      "Git": "nice_to_have",
+      "Docker": "preferred",
+      "AWS": "nice_to_have"
+    },
+    "salary_flexibility_percent": 0.1374417479640097,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-03-24",
+    "start_date_flexibility_days": 25,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "aggressive"
+  },
+  {
+    "job_id": "job_014",
+    "title": "Lead Data Scientist",
+    "company": "InnovateAI",
+    "location": "Boston",
+    "required_experience": 6,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join InnovateAI as a Lead Data Scientist to make a significant impact on our products and engineering culture. We're looking for someone with 6+ years of experience who shares our values of innovation, collaboration, social_impact.",
+    "salary_range": "$165k-239k",
+    "salary_budget_min": 165600,
+    "salary_budget_max": 239200,
+    "benefits": [
+      "mental_health_support",
+      "learning_budget",
+      "401k_match",
+      "stock_options",
+      "parental_leave",
+      "dental"
+    ],
+    "remote_work_policy": "fully_remote",
+    "company_culture": [
+      "innovation",
+      "collaboration",
+      "social_impact"
+    ],
+    "team_size": 10,
+    "growth_opportunities": [
+      "conference_budget",
+      "cross_team_projects"
+    ],
+    "training_budget_annual": 8974,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "required",
+      "JavaScript": "preferred",
+      "Git": "nice_to_have",
+      "Docker": "required",
+      "AWS": "preferred"
+    },
+    "salary_flexibility_percent": 0.24513418545445936,
+    "experience_flexibility_years": 1,
+    "start_date_target": "2024-08-23",
+    "start_date_flexibility_days": 18,
+    "hiring_urgency": "high",
+    "negotiation_style": "flexible"
+  },
+  {
+    "job_id": "job_015",
+    "title": "Cloud Architect",
+    "company": "CloudSolutions",
+    "location": "Austin",
+    "required_experience": 7,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join CloudSolutions as a Cloud Architect to make a significant impact on our products and engineering culture. We're looking for someone with 7+ years of experience who shares our values of work_life_balance, mentorship, diversity.",
+    "salary_range": "$159k-230k",
+    "salary_budget_min": 159705,
+    "salary_budget_max": 230685,
+    "benefits": [
+      "gym_membership",
+      "401k_match",
+      "dental",
+      "parental_leave",
+      "vision",
+      "commuter_benefits"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "work_life_balance",
+      "mentorship",
+      "diversity"
+    ],
+    "team_size": 15,
+    "growth_opportunities": [
+      "promotion_path",
+      "conference_budget",
+      "leadership_development",
+      "technical_track",
+      "cross_team_projects"
+    ],
+    "training_budget_annual": 3026,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "preferred",
+      "JavaScript": "required",
+      "Git": "preferred",
+      "Docker": "required",
+      "AWS": "required"
+    },
+    "salary_flexibility_percent": 0.14639360762926934,
+    "experience_flexibility_years": 2,
+    "start_date_target": "2024-10-17",
+    "start_date_flexibility_days": 40,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "conservative"
+  },
+  {
+    "job_id": "job_016",
+    "title": "Software Engineer",
+    "company": "DataDriven LLC",
+    "location": "New York",
+    "required_experience": 3,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git",
+      "SQL"
+    ],
+    "description": "Join DataDriven LLC as a Software Engineer to build innovative solutions that impact millions of users. We're looking for someone with 3+ years of experience who shares our values of analytics, precision, growth.",
+    "salary_range": "$81k-118k",
+    "salary_budget_min": 81900,
+    "salary_budget_max": 118300,
+    "benefits": [
+      "learning_budget",
+      "parental_leave",
+      "gym_membership",
+      "unlimited_pto",
+      "vision",
+      "flexible_hours",
+      "stock_options"
+    ],
+    "remote_work_policy": "fully_remote",
+    "company_culture": [
+      "analytics",
+      "precision",
+      "growth"
+    ],
+    "team_size": 4,
+    "growth_opportunities": [
+      "conference_budget",
+      "internal_mobility",
+      "leadership_development"
+    ],
+    "training_budget_annual": 7202,
+    "nice_to_have_skills": [
+      "React",
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "preferred",
+      "JavaScript": "required",
+      "Git": "nice_to_have",
+      "SQL": "required",
+      "React": "required",
+      "Docker": "nice_to_have",
+      "AWS": "preferred"
+    },
+    "salary_flexibility_percent": 0.13382054270732002,
+    "experience_flexibility_years": 2,
+    "start_date_target": "2024-07-28",
+    "start_date_flexibility_days": 19,
+    "hiring_urgency": "high",
+    "negotiation_style": "standard"
+  },
+  {
+    "job_id": "job_017",
+    "title": "Senior Software Engineer",
+    "company": "NextGen Systems",
+    "location": "Austin",
+    "required_experience": 6,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "React",
+      "SQL",
+      "Git"
+    ],
+    "description": "Lead technical initiatives at NextGen Systems as a Senior Software Engineer, mentoring team members and driving architectural decisions. We're looking for someone with 6+ years of experience who shares our values of innovation, autonomy, learning.",
+    "salary_range": "$122k-177k",
+    "salary_budget_min": 122850,
+    "salary_budget_max": 177450,
+    "benefits": [
+      "commuter_benefits",
+      "gym_membership",
+      "dental",
+      "parental_leave",
+      "vision",
+      "stock_options"
+    ],
+    "remote_work_policy": "on_site",
+    "company_culture": [
+      "innovation",
+      "autonomy",
+      "learning"
+    ],
+    "team_size": 12,
+    "growth_opportunities": [
+      "conference_budget",
+      "technical_track",
+      "leadership_development"
+    ],
+    "training_budget_annual": 9282,
+    "nice_to_have_skills": [
+      "TypeScript",
+      "Docker",
+      "Kubernetes",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "JavaScript": "preferred",
+      "React": "required",
+      "SQL": "required",
+      "Git": "required",
+      "TypeScript": "required",
+      "Docker": "preferred",
+      "Kubernetes": "preferred",
+      "AWS": "nice_to_have"
+    },
+    "salary_flexibility_percent": 0.19766949662284,
+    "experience_flexibility_years": 2,
+    "start_date_target": "2024-09-20",
+    "start_date_flexibility_days": 54,
+    "hiring_urgency": "low",
+    "negotiation_style": "aggressive"
+  },
+  {
+    "job_id": "job_018",
+    "title": "Staff Software Engineer",
+    "company": "Global Dynamics",
+    "location": "Boston",
+    "required_experience": 9,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join Global Dynamics as a Staff Software Engineer to make a significant impact on our products and engineering culture. We're looking for someone with 9+ years of experience who shares our values of diversity, collaboration, social_impact.",
+    "salary_range": "$175k-254k",
+    "salary_budget_min": 175949,
+    "salary_budget_max": 254148,
+    "benefits": [
+      "401k_match",
+      "parental_leave",
+      "flexible_hours",
+      "stock_options",
+      "learning_budget",
+      "health",
+      "unlimited_pto"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "diversity",
+      "collaboration",
+      "social_impact"
+    ],
+    "team_size": 10,
+    "growth_opportunities": [
+      "conference_budget",
+      "internal_mobility"
+    ],
+    "training_budget_annual": 8231,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "JavaScript": "required",
+      "Git": "nice_to_have",
+      "Docker": "preferred",
+      "AWS": "required"
+    },
+    "salary_flexibility_percent": 0.14688737488703996,
+    "experience_flexibility_years": 2,
+    "start_date_target": "2024-08-24",
+    "start_date_flexibility_days": 36,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "standard"
+  },
+  {
+    "job_id": "job_019",
+    "title": "Frontend Developer",
+    "company": "Agile Works",
+    "location": "Atlanta",
+    "required_experience": 4,
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "CSS",
+      "HTML"
+    ],
+    "description": "Join Agile Works as a Frontend Developer to make a significant impact on our products and engineering culture. We're looking for someone with 4+ years of experience who shares our values of flexibility, innovation, work_life_balance.",
+    "salary_range": "$76k-111k",
+    "salary_budget_min": 76950,
+    "salary_budget_max": 111150,
+    "benefits": [
+      "dental",
+      "unlimited_pto",
+      "401k_match",
+      "learning_budget",
+      "mental_health_support",
+      "vision",
+      "commuter_benefits",
+      "gym_membership"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "flexibility",
+      "innovation",
+      "work_life_balance"
+    ],
+    "team_size": 12,
+    "growth_opportunities": [
+      "mentorship_program",
+      "promotion_path",
+      "conference_budget"
+    ],
+    "training_budget_annual": 6074,
+    "nice_to_have_skills": [
+      "TypeScript",
+      "Vue.js",
+      "Angular"
+    ],
+    "skill_flexibility": {
+      "JavaScript": "nice_to_have",
+      "React": "required",
+      "CSS": "required",
+      "HTML": "nice_to_have",
+      "TypeScript": "preferred",
+      "Vue.js": "preferred",
+      "Angular": "nice_to_have"
+    },
+    "salary_flexibility_percent": 0.12847511518350396,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-10-17",
+    "start_date_flexibility_days": 43,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "flexible"
+  },
+  {
+    "job_id": "job_020",
+    "title": "Backend Engineer",
+    "company": "FutureTech",
+    "location": "New York",
+    "required_experience": 3,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join FutureTech as a Backend Engineer to make a significant impact on our products and engineering culture. We're looking for someone with 3+ years of experience who shares our values of innovation, learning, growth.",
+    "salary_range": "$152k-219k",
+    "salary_budget_min": 152100,
+    "salary_budget_max": 219700,
+    "benefits": [
+      "gym_membership",
+      "learning_budget",
+      "401k_match",
+      "commuter_benefits",
+      "unlimited_pto",
+      "health",
+      "flexible_hours"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "innovation",
+      "learning",
+      "growth"
+    ],
+    "team_size": 11,
+    "growth_opportunities": [
+      "innovation_time",
+      "leadership_development",
+      "technical_track",
+      "internal_mobility"
+    ],
+    "training_budget_annual": 4969,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "required",
+      "JavaScript": "required",
+      "Git": "nice_to_have",
+      "Docker": "required",
+      "AWS": "nice_to_have"
+    },
+    "salary_flexibility_percent": 0.20912620950390878,
+    "experience_flexibility_years": 1,
+    "start_date_target": "2024-08-02",
+    "start_date_flexibility_days": 39,
+    "hiring_urgency": "low",
+    "negotiation_style": "standard"
+  },
+  {
+    "job_id": "job_021",
+    "title": "Full Stack Developer",
+    "company": "TechCorp",
+    "location": "New York",
+    "required_experience": 4,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join TechCorp as a Full Stack Developer to make a significant impact on our products and engineering culture. We're looking for someone with 4+ years of experience who shares our values of innovation, fast_paced, competitive.",
+    "salary_range": "$111k-160k",
+    "salary_budget_min": 111150,
+    "salary_budget_max": 160550,
+    "benefits": [
+      "gym_membership",
+      "learning_budget",
+      "mental_health_support",
+      "stock_options",
+      "dental",
+      "parental_leave",
+      "health"
+    ],
+    "remote_work_policy": "fully_remote",
+    "company_culture": [
+      "innovation",
+      "fast_paced",
+      "competitive"
+    ],
+    "team_size": 6,
+    "growth_opportunities": [
+      "technical_track",
+      "cross_team_projects",
+      "conference_budget",
+      "leadership_development",
+      "innovation_time"
+    ],
+    "training_budget_annual": 6966,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "preferred",
+      "JavaScript": "preferred",
+      "Git": "nice_to_have",
+      "Docker": "preferred",
+      "AWS": "required"
+    },
+    "salary_flexibility_percent": 0.10679550287006122,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-08-26",
+    "start_date_flexibility_days": 44,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "standard"
+  },
+  {
+    "job_id": "job_022",
+    "title": "Machine Learning Engineer",
+    "company": "StartupXYZ",
+    "location": "Denver",
+    "required_experience": 4,
+    "required_skills": [
+      "Python",
+      "Machine Learning",
+      "TensorFlow",
+      "SQL"
+    ],
+    "description": "Build cutting-edge AI/ML systems at StartupXYZ to solve complex business problems with data-driven solutions. We're looking for someone with 4+ years of experience who shares our values of growth, flexibility, learning.",
+    "salary_range": "$133k-192k",
+    "salary_budget_min": 133380,
+    "salary_budget_max": 192660,
+    "benefits": [
+      "unlimited_pto",
+      "vision",
+      "flexible_hours",
+      "stock_options",
+      "mental_health_support",
+      "gym_membership",
+      "commuter_benefits",
+      "learning_budget"
+    ],
+    "remote_work_policy": "on_site",
+    "company_culture": [
+      "growth",
+      "flexibility",
+      "learning"
+    ],
+    "team_size": 4,
+    "growth_opportunities": [
+      "leadership_development",
+      "internal_mobility",
+      "promotion_path",
+      "conference_budget",
+      "innovation_time"
+    ],
+    "training_budget_annual": 3396,
+    "nice_to_have_skills": [
+      "PyTorch",
+      "AWS",
+      "Docker",
+      "Kubernetes"
+    ],
+    "skill_flexibility": {
+      "Python": "nice_to_have",
+      "Machine Learning": "preferred",
+      "TensorFlow": "nice_to_have",
+      "SQL": "preferred",
+      "PyTorch": "preferred",
+      "AWS": "preferred",
+      "Docker": "required",
+      "Kubernetes": "preferred"
+    },
+    "salary_flexibility_percent": 0.17118853211275908,
+    "experience_flexibility_years": 2,
+    "start_date_target": "2024-12-19",
+    "start_date_flexibility_days": 28,
+    "hiring_urgency": "low",
+    "negotiation_style": "aggressive"
+  },
+  {
+    "job_id": "job_023",
+    "title": "Data Scientist",
+    "company": "MegaTech Inc",
+    "location": "Austin",
+    "required_experience": 6,
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Machine Learning",
+      "Pandas"
+    ],
+    "description": "Unlock insights from data at MegaTech Inc as a Data Scientist, building models and analytics that drive strategic decisions. We're looking for someone with 6+ years of experience who shares our values of stability, benefits, process.",
+    "salary_range": "$141k-204k",
+    "salary_budget_min": 141277,
+    "salary_budget_max": 204067,
+    "benefits": [
+      "health",
+      "commuter_benefits",
+      "dental",
+      "401k_match",
+      "mental_health_support"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "stability",
+      "benefits",
+      "process"
+    ],
+    "team_size": 11,
+    "growth_opportunities": [
+      "technical_track",
+      "internal_mobility",
+      "mentorship_program",
+      "cross_team_projects",
+      "innovation_time"
+    ],
+    "training_budget_annual": 5765,
+    "nice_to_have_skills": [
+      "R",
+      "Tableau",
+      "Spark",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "preferred",
+      "SQL": "nice_to_have",
+      "Machine Learning": "preferred",
+      "Pandas": "preferred",
+      "R": "required",
+      "Tableau": "preferred",
+      "Spark": "required",
+      "AWS": "preferred"
+    },
+    "salary_flexibility_percent": 0.1311012557456867,
+    "experience_flexibility_years": 1,
+    "start_date_target": "2024-10-17",
+    "start_date_flexibility_days": 38,
+    "hiring_urgency": "high",
+    "negotiation_style": "standard"
+  },
+  {
+    "job_id": "job_024",
+    "title": "DevOps Engineer",
+    "company": "InnovateAI",
+    "location": "Atlanta",
+    "required_experience": 6,
+    "required_skills": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Linux"
+    ],
+    "description": "Scale and optimize infrastructure at InnovateAI as a DevOps Engineer, ensuring reliable and efficient systems. We're looking for someone with 6+ years of experience who shares our values of innovation, collaboration, social_impact.",
+    "salary_range": "$115k-167k",
+    "salary_budget_min": 115830,
+    "salary_budget_max": 167310,
+    "benefits": [
+      "parental_leave",
+      "mental_health_support",
+      "stock_options",
+      "learning_budget",
+      "401k_match",
+      "dental"
+    ],
+    "remote_work_policy": "on_site",
+    "company_culture": [
+      "innovation",
+      "collaboration",
+      "social_impact"
+    ],
+    "team_size": 6,
+    "growth_opportunities": [
+      "leadership_development",
+      "mentorship_program",
+      "conference_budget",
+      "technical_track"
+    ],
+    "training_budget_annual": 8704,
+    "nice_to_have_skills": [
+      "Terraform",
+      "Jenkins",
+      "Ansible"
+    ],
+    "skill_flexibility": {
+      "AWS": "preferred",
+      "Docker": "preferred",
+      "Kubernetes": "nice_to_have",
+      "Linux": "nice_to_have",
+      "Terraform": "nice_to_have",
+      "Jenkins": "nice_to_have",
+      "Ansible": "preferred"
+    },
+    "salary_flexibility_percent": 0.2400550562156201,
+    "experience_flexibility_years": 2,
+    "start_date_target": "2024-07-10",
+    "start_date_flexibility_days": 21,
+    "hiring_urgency": "urgent",
+    "negotiation_style": "aggressive"
+  },
+  {
+    "job_id": "job_025",
+    "title": "Mobile Developer",
+    "company": "CloudSolutions",
+    "location": "Austin",
+    "required_experience": 4,
+    "required_skills": [
+      "Python",
+      "JavaScript",
+      "Git"
+    ],
+    "description": "Join CloudSolutions as a Mobile Developer to make a significant impact on our products and engineering culture. We're looking for someone with 4+ years of experience who shares our values of work_life_balance, mentorship, diversity.",
+    "salary_range": "$89k-129k",
+    "salary_budget_min": 89775,
+    "salary_budget_max": 129675,
+    "benefits": [
+      "health",
+      "stock_options",
+      "dental",
+      "unlimited_pto",
+      "learning_budget",
+      "gym_membership"
+    ],
+    "remote_work_policy": "hybrid",
+    "company_culture": [
+      "work_life_balance",
+      "mentorship",
+      "diversity"
+    ],
+    "team_size": 11,
+    "growth_opportunities": [
+      "innovation_time",
+      "mentorship_program",
+      "cross_team_projects",
+      "leadership_development"
+    ],
+    "training_budget_annual": 2430,
+    "nice_to_have_skills": [
+      "Docker",
+      "AWS"
+    ],
+    "skill_flexibility": {
+      "Python": "preferred",
+      "JavaScript": "nice_to_have",
+      "Git": "required",
+      "Docker": "required",
+      "AWS": "preferred"
+    },
+    "salary_flexibility_percent": 0.21113364650327396,
+    "experience_flexibility_years": 0,
+    "start_date_target": "2024-06-02",
+    "start_date_flexibility_days": 56,
+    "hiring_urgency": "normal",
+    "negotiation_style": "standard"
+  }
+]

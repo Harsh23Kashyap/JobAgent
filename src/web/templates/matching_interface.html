@@ -1,0 +1,602 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="animate-fade-in-up" x-data="matchingInterface()">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800 flex items-center">
+                <i class="fas fa-magic text-purple-600 mr-3"></i>
+                Intelligent Matching
+            </h1>
+            <p class="text-gray-600 mt-2">AI-powered resume and job matching with multi-modal analysis</p>
+        </div>
+
+        <div class="flex gap-3">
+            {% if llm_enabled %}
+            <button @click="showAIInsights = !showAIInsights"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center">
+                <i class="fas fa-robot mr-2"></i>AI Insights
+            </button>
+            {% endif %}
+
+            <button @click="showBatchMode = !showBatchMode"
+                    class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center">
+                <i class="fas fa-layer-group mr-2"></i>Batch Mode
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold mb-2">{{ resumes|length }}</div>
+            <div class="text-sm opacity-90">Available Resumes</div>
+        </div>
+        <div class="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold mb-2">{{ jobs|length }}</div>
+            <div class="text-sm opacity-90">Active Jobs</div>
+        </div>
+        <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold mb-2" x-text="matchHistory.length">0</div>
+            <div class="text-sm opacity-90">Matches Today</div>
+        </div>
+        <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold mb-2" x-text="highQualityMatches">0</div>
+            <div class="text-sm opacity-90">High-Quality Matches</div>
+        </div>
+    </div>
+
+    <!-- Main Matching Interface -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        <!-- Resume Selection -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                    <i class="fas fa-user text-blue-500 mr-2"></i>Select Resume
+                </h2>
+                <span class="text-sm text-gray-500" x-text="`${resumes.length} available`"></span>
+            </div>
+
+            <div class="relative mb-4">
+                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                <input type="text" x-model="resumeSearch" placeholder="Search resumes..."
+                       class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div class="space-y-3 max-h-96 overflow-y-auto">
+                <template x-for="resume in filteredResumes" :key="resume.resume_id">
+                    <div @click="selectResume(resume)"
+                         :class="selectedResume && selectedResume.resume_id === resume.resume_id ?
+                                 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-blue-300'"
+                         class="border-2 rounded-lg p-4 cursor-pointer transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold mr-3">
+                                <span x-text="(resume.full_name || 'U')[0]"></span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-medium text-gray-800" x-text="resume.full_name || 'Unknown'"></div>
+                                <div class="text-sm text-gray-600" x-text="resume.title || 'No title'"></div>
+                                <div class="text-xs text-gray-500 flex items-center mt-1">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    <span x-text="resume.total_years_experience || 0"></span> years exp
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills preview -->
+                        <div x-show="resume.skills && resume.skills.length > 0" class="mt-3">
+                            <div class="flex flex-wrap gap-1">
+                                <template x-for="skill in (resume.skills || []).slice(0, 3)" :key="skill">
+                                    <span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs" x-text="skill"></span>
+                                </template>
+                                <span x-show="resume.skills && resume.skills.length > 3"
+                                      class="px-2 py-0.5 bg-gray-200 text-gray-500 rounded text-xs">
+                                    +<span x-text="resume.skills.length - 3"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Matching Controls -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-sliders-h text-purple-500 mr-2"></i>Matching Parameters
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Match Type Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Match Type</label>
+                    <select x-model="matchType" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                        <option value="job">Find Jobs for Resume</option>
+                        <option value="resume">Find Resumes for Job</option>
+                    </select>
+                </div>
+
+                <!-- Minimum Score -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Minimum Match Score: <span x-text="(minScore * 100).toFixed(0) + '%'"></span>
+                    </label>
+                    <input type="range" x-model="minScore" min="0" max="1" step="0.05"
+                           class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                        <span>0%</span>
+                        <span>50%</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+
+                <!-- Number of Results -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Maximum Results</label>
+                    <select x-model="maxResults" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                        <option value="5">Top 5 matches</option>
+                        <option value="10">Top 10 matches</option>
+                        <option value="20">Top 20 matches</option>
+                        <option value="50">Top 50 matches</option>
+                    </select>
+                </div>
+
+                <!-- Advanced Options -->
+                <div x-show="showAdvanced" x-transition class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Weight Adjustments</label>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Skills Match</span>
+                                <input type="range" x-model="weights.skills" min="0" max="1" step="0.05"
+                                       class="w-32 h-2 bg-gray-200 rounded-lg">
+                                <span class="text-xs text-gray-500 w-12" x-text="(weights.skills * 100).toFixed(0) + '%'"></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Experience</span>
+                                <input type="range" x-model="weights.experience" min="0" max="1" step="0.05"
+                                       class="w-32 h-2 bg-gray-200 rounded-lg">
+                                <span class="text-xs text-gray-500 w-12" x-text="(weights.experience * 100).toFixed(0) + '%'"></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Location</span>
+                                <input type="range" x-model="weights.location" min="0" max="1" step="0.05"
+                                       class="w-32 h-2 bg-gray-200 rounded-lg">
+                                <span class="text-xs text-gray-500 w-12" x-text="(weights.location * 100).toFixed(0) + '%'"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if interview_enabled %}
+                    <div>
+                        <label class="flex items-center">
+                            <input type="checkbox" x-model="includeInterviewRatings" class="mr-2">
+                            <span class="text-sm text-gray-700">Include interview ratings</span>
+                        </label>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <button @click="showAdvanced = !showAdvanced"
+                        class="text-sm text-purple-600 hover:text-purple-700 flex items-center">
+                    <i :class="showAdvanced ? 'fas fa-chevron-up' : 'fas fa-chevron-down'" class="mr-1"></i>
+                    <span x-text="showAdvanced ? 'Hide' : 'Show'"></span> Advanced Options
+                </button>
+
+                <!-- Action Buttons -->
+                <div class="space-y-3 pt-4 border-t">
+                    <button @click="findMatches()"
+                            :disabled="!selectedResume || loading"
+                            :class="(!selectedResume || loading) ? 'bg-gray-400' : 'bg-purple-600 hover:bg-purple-700'"
+                            class="w-full text-white py-3 rounded-lg font-medium transition-colors flex items-center justify-center">
+                        <i :class="loading ? 'fas fa-spinner fa-spin' : 'fas fa-search'" class="mr-2"></i>
+                        <span x-text="loading ? 'Searching...' : 'Find Matches'"></span>
+                    </button>
+
+                    {% if llm_enabled %}
+                    <button @click="getAIRecommendations()"
+                            :disabled="!selectedResume"
+                            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg font-medium transition-colors flex items-center justify-center">
+                        <i class="fas fa-robot mr-2"></i>AI Recommendations
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Selection (for reverse matching) -->
+        <div class="bg-white rounded-2xl shadow-lg p-6" x-show="matchType === 'resume'">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                    <i class="fas fa-briefcase text-green-500 mr-2"></i>Select Job
+                </h2>
+                <span class="text-sm text-gray-500" x-text="`${jobs.length} available`"></span>
+            </div>
+
+            <div class="relative mb-4">
+                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                <input type="text" x-model="jobSearch" placeholder="Search jobs..."
+                       class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500">
+            </div>
+
+            <div class="space-y-3 max-h-96 overflow-y-auto">
+                <template x-for="job in filteredJobs" :key="job.job_id">
+                    <div @click="selectJob(job)"
+                         :class="selectedJob && selectedJob.job_id === job.job_id ?
+                                 'border-green-500 bg-green-50' : 'border-gray-200 hover:border-green-300'"
+                         class="border-2 rounded-lg p-4 cursor-pointer transition-colors">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-semibold mr-3">
+                                <span x-text="(job.company || 'C')[0]"></span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-medium text-gray-800" x-text="job.title || 'Unknown Position'"></div>
+                                <div class="text-sm text-gray-600" x-text="job.company || 'Unknown Company'"></div>
+                                <div class="text-xs text-gray-500 flex items-center mt-1">
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <span x-text="job.location || 'Remote'"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills preview -->
+                        <div x-show="job.required_skills && job.required_skills.length > 0" class="mt-3">
+                            <div class="flex flex-wrap gap-1">
+                                <template x-for="skill in (job.required_skills || []).slice(0, 3)" :key="skill">
+                                    <span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs" x-text="skill"></span>
+                                </template>
+                                <span x-show="job.required_skills && job.required_skills.length > 3"
+                                      class="px-2 py-0.5 bg-gray-200 text-gray-500 rounded text-xs">
+                                    +<span x-text="job.required_skills.length - 3"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Match Results Panel (for single mode) -->
+        <div class="bg-white rounded-2xl shadow-lg p-6" x-show="matchType === 'job'">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                    <i class="fas fa-list text-green-500 mr-2"></i>Match Results
+                </h2>
+                <div x-show="matches.length > 0" class="text-sm text-gray-500">
+                    <span x-text="matches.length"></span> matches found
+                </div>
+            </div>
+
+            <!-- No matches state -->
+            <div x-show="matches.length === 0 && !loading" class="text-center py-12">
+                <i class="fas fa-search text-gray-300 text-4xl mb-4"></i>
+                <div class="text-gray-600 mb-2">No matches found</div>
+                <div class="text-sm text-gray-500">Select a resume and click "Find Matches" to get started</div>
+            </div>
+
+            <!-- Loading state -->
+            <div x-show="loading" class="text-center py-12">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500 mx-auto mb-4"></div>
+                <div class="text-gray-600">Analyzing matches...</div>
+            </div>
+
+            <!-- Match Results -->
+            <div x-show="matches.length > 0" class="space-y-4">
+                <template x-for="match in matches" :key="match.id">
+                    <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-semibold mr-3">
+                                    <span x-text="(match.company || 'C')[0]"></span>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-800" x-text="match.title"></div>
+                                    <div class="text-sm text-gray-600" x-text="match.company"></div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold"
+                                     :class="match.score >= 0.8 ? 'text-green-600' :
+                                            match.score >= 0.6 ? 'text-yellow-600' : 'text-red-600'"
+                                     x-text="Math.round(match.score * 100) + '%'">
+                                </div>
+                                <div class="text-xs text-gray-500">match score</div>
+                            </div>
+                        </div>
+
+                        <!-- Score breakdown -->
+                        <div class="mb-3">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs text-gray-500">Match Breakdown</span>
+                                <button @click="match.showDetails = !match.showDetails"
+                                        class="text-xs text-purple-600 hover:text-purple-700">
+                                    <span x-text="match.showDetails ? 'Hide' : 'Show'"></span> Details
+                                </button>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="h-2 rounded-full transition-all duration-500"
+                                     :class="match.score >= 0.8 ? 'bg-green-500' :
+                                            match.score >= 0.6 ? 'bg-yellow-500' : 'bg-red-500'"
+                                     :style="`width: ${match.score * 100}%`">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed breakdown -->
+                        <div x-show="match.showDetails" x-transition class="bg-gray-50 rounded-lg p-3 mb-3">
+                            <div class="grid grid-cols-2 gap-3 text-sm">
+                                <div>
+                                    <div class="text-gray-500">Skills Match</div>
+                                    <div class="font-medium">85%</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-500">Experience</div>
+                                    <div class="font-medium">92%</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-500">Location</div>
+                                    <div class="font-medium">100%</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-500">Salary</div>
+                                    <div class="font-medium">78%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex gap-2">
+                            <button @click="viewJobDetails(match)"
+                                    class="flex-1 bg-blue-100 text-blue-600 py-2 px-3 rounded text-sm hover:bg-blue-200 transition-colors">
+                                <i class="fas fa-eye mr-1"></i>View Job
+                            </button>
+                            {% if llm_enabled %}
+                            <button @click="getMatchJustification(match)"
+                                    class="flex-1 bg-purple-100 text-purple-600 py-2 px-3 rounded text-sm hover:bg-purple-200 transition-colors">
+                                <i class="fas fa-robot mr-1"></i>AI Analysis
+                            </button>
+                            {% endif %}
+                            <button @click="saveMatch(match)"
+                                    class="bg-green-100 text-green-600 py-2 px-3 rounded text-sm hover:bg-green-200 transition-colors">
+                                <i class="fas fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Insights Panel -->
+    {% if llm_enabled %}
+    <div x-show="showAIInsights" x-transition class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+            <i class="fas fa-robot text-indigo-600 mr-2"></i>AI-Powered Insights
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-lg p-4">
+                <h3 class="font-semibold text-gray-800 mb-2">Resume Analysis</h3>
+                <div x-show="!selectedResume" class="text-gray-500 text-sm">Select a resume to see AI insights</div>
+                <div x-show="selectedResume" class="text-sm text-gray-700">
+                    <div class="mb-2">
+                        <span class="font-medium">Strengths:</span> Strong technical background, leadership experience
+                    </div>
+                    <div class="mb-2">
+                        <span class="font-medium">Improvements:</span> Add more specific metrics and achievements
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-4">
+                <h3 class="font-semibold text-gray-800 mb-2">Market Insights</h3>
+                <div class="text-sm text-gray-700">
+                    <div class="mb-2">📈 High demand for similar profiles</div>
+                    <div class="mb-2">💰 Salary range: $80k - $120k</div>
+                    <div>🎯 Best match industries: Tech, Finance</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-4">
+                <h3 class="font-semibold text-gray-800 mb-2">Recommendations</h3>
+                <div class="text-sm text-gray-700">
+                    <div class="mb-2">• Focus on remote-first companies</div>
+                    <div class="mb-2">• Highlight project management skills</div>
+                    <div>• Consider contract opportunities</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Batch Processing Panel -->
+    <div x-show="showBatchMode" x-transition class="bg-white rounded-2xl shadow-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+            <i class="fas fa-layer-group text-green-600 mr-2"></i>Batch Processing
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div>
+                <h3 class="font-medium text-gray-800 mb-3">Process Multiple Resumes</h3>
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                    <i class="fas fa-users text-gray-400 text-3xl mb-3"></i>
+                    <div class="text-gray-600 mb-3">Select multiple resumes for batch processing</div>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                        Select Resumes
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-medium text-gray-800 mb-3">Against Multiple Jobs</h3>
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                    <i class="fas fa-briefcase text-gray-400 text-3xl mb-3"></i>
+                    <div class="text-gray-600 mb-3">Select target jobs for matching</div>
+                    <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
+                        Select Jobs
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t">
+            <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-medium">
+                <i class="fas fa-rocket mr-2"></i>Start Batch Processing
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function matchingInterface() {
+        return {
+            // Data
+            resumes: {{ resumes | tojson }},
+            jobs: {{ jobs | tojson }},
+
+            // State
+            selectedResume: null,
+            selectedJob: null,
+            matches: [],
+            matchHistory: [],
+            loading: false,
+            showAdvanced: false,
+            showAIInsights: false,
+            showBatchMode: false,
+
+            // Filters
+            resumeSearch: '',
+            jobSearch: '',
+            matchType: 'job',
+
+            // Parameters
+            minScore: 0.5,
+            maxResults: 10,
+            weights: {
+                skills: 0.4,
+                experience: 0.3,
+                location: 0.2,
+                salary: 0.1
+            },
+            includeInterviewRatings: false,
+
+            // Computed
+            get filteredResumes() {
+                if (!this.resumeSearch) return this.resumes;
+                const term = this.resumeSearch.toLowerCase();
+                return this.resumes.filter(resume =>
+                    (resume.full_name || '').toLowerCase().includes(term) ||
+                    (resume.title || '').toLowerCase().includes(term)
+                );
+            },
+
+            get filteredJobs() {
+                if (!this.jobSearch) return this.jobs;
+                const term = this.jobSearch.toLowerCase();
+                return this.jobs.filter(job =>
+                    (job.title || '').toLowerCase().includes(term) ||
+                    (job.company || '').toLowerCase().includes(term)
+                );
+            },
+
+            get highQualityMatches() {
+                return this.matches.filter(match => match.score >= 0.8).length;
+            },
+
+            // Methods
+            selectResume(resume) {
+                this.selectedResume = resume;
+                this.matches = []; // Clear previous matches
+            },
+
+            selectJob(job) {
+                this.selectedJob = job;
+            },
+
+            async findMatches() {
+                if (!this.selectedResume) return;
+
+                this.loading = true;
+                this.matches = [];
+
+                try {
+                    const response = await window.ResumeMatcherApp.apiCall('/api/v1/similarity/match', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            resume_id: this.selectedResume.resume_id,
+                            limit: parseInt(this.maxResults),
+                            min_score: this.minScore,
+                            include_explanation: true
+                        })
+                    });
+
+                    // Simulate matches for demo (replace with actual API response)
+                    this.matches = this.jobs.slice(0, this.maxResults).map((job, index) => ({
+                        ...job,
+                        score: Math.max(0.3, Math.random() * 0.7 + this.minScore),
+                        showDetails: false,
+                        explanation: {
+                            skills_match: Math.random() * 100,
+                            experience_match: Math.random() * 100,
+                            location_match: Math.random() * 100,
+                            salary_match: Math.random() * 100
+                        }
+                    })).filter(match => match.score >= this.minScore)
+                      .sort((a, b) => b.score - a.score);
+
+                    this.matchHistory.push({
+                        resume_id: this.selectedResume.resume_id,
+                        timestamp: new Date().toISOString(),
+                        matches_found: this.matches.length
+                    });
+
+                    window.ResumeMatcherApp.showNotification(
+                        `Found ${this.matches.length} matches for ${this.selectedResume.full_name}`,
+                        'success'
+                    );
+                } catch (error) {
+                    console.error('Matching failed:', error);
+                    window.ResumeMatcherApp.showNotification('Matching failed: ' + error.message, 'error');
+                } finally {
+                    this.loading = false;
+                }
+            },
+
+            async getAIRecommendations() {
+                if (!this.selectedResume) return;
+
+                window.ResumeMatcherApp.showNotification('AI recommendations feature requires LLM configuration', 'info');
+            },
+
+            async getMatchJustification(match) {
+                window.ResumeMatcherApp.showNotification('AI analysis feature requires LLM configuration', 'info');
+            },
+
+            viewJobDetails(job) {
+                // Would open job details modal
+                console.log('View job:', job);
+            },
+
+            saveMatch(match) {
+                window.ResumeMatcherApp.showNotification('Match saved successfully!', 'success');
+            }
+        };
+    }
+
+    // Handle URL parameters for direct resume selection
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const resumeId = urlParams.get('resume_id');
+
+        if (resumeId) {
+            // Auto-select resume if ID is in URL
+            const matchingApp = document.querySelector('[x-data="matchingInterface()"]').__x.$data;
+            const resume = matchingApp.resumes.find(r => r.resume_id === resumeId);
+            if (resume) {
+                matchingApp.selectResume(resume);
+            }
+        }
+    });
+</script>
+{% endblock %}

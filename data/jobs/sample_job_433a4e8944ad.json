@@ -1,0 +1,28 @@
+{
+  "job_id": "sample_job_433a4e8944ad",
+  "title": "Senior Python Developer",
+  "company": "TechCorp Inc.",
+  "location": "San Francisco, CA",
+  "description": "We are looking for a talented Senior Python Developer to join our growing team. The ideal candidate will have 5+ years of experience and strong skills in Python, Django, AWS.",
+  "employment_type": "full_time",
+  "experience_level": "senior",
+  "required_skills": [
+    "Python",
+    "Django",
+    "AWS",
+    "PostgreSQL",
+    "Redis"
+  ],
+  "preferred_skills": [],
+  "min_years_experience": 5,
+  "education_requirements": null,
+  "remote_work_policy": null,
+  "salary_min": 140000,
+  "salary_max": 215000,
+  "currency": "USD",
+  "posted_at": "2026-02-16T03:10:56.253031",
+  "created_at": "2026-02-16T03:10:56.253031",
+  "updated_at": "2026-02-16T03:10:56.253031",
+  "scraped_from_url": null,
+  "last_scraped_at": null
+}

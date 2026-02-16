@@ -1,0 +1,28 @@
+{
+  "job_id": "sample_job_99e82d82cd3d",
+  "title": "Cloud Infrastructure Engineer",
+  "company": "CloudFirst Inc.",
+  "location": "San Francisco, CA",
+  "description": "We are looking for a talented Cloud Infrastructure Engineer to join our growing team. The ideal candidate will have 5+ years of experience and strong skills in AWS, Kubernetes, Terraform.",
+  "employment_type": "full_time",
+  "experience_level": "senior",
+  "required_skills": [
+    "AWS",
+    "Kubernetes",
+    "Terraform",
+    "Docker",
+    "Python"
+  ],
+  "preferred_skills": [],
+  "min_years_experience": 5,
+  "education_requirements": null,
+  "remote_work_policy": null,
+  "salary_min": 140000,
+  "salary_max": 215000,
+  "currency": "USD",
+  "posted_at": "2026-02-16T03:10:56.253058",
+  "created_at": "2026-02-16T03:10:56.253058",
+  "updated_at": "2026-02-16T03:10:56.253058",
+  "scraped_from_url": null,
+  "last_scraped_at": null
+}

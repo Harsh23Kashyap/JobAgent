@@ -1,0 +1,28 @@
+{
+  "resume_id": "sample_resume_51235a77ab2e",
+  "full_name": "Carol Davis",
+  "email": "carol.davis@email.com",
+  "phone": "+1-555-1002",
+  "location": "San Francisco, CA",
+  "title": "Frontend Developer",
+  "summary": "Experienced frontend developer with 4 years in the industry.",
+  "total_years_experience": 4,
+  "experience_level": "mid",
+  "skills": [
+    "JavaScript",
+    "Vue.js",
+    "CSS",
+    "HTML",
+    "TypeScript"
+  ],
+  "certifications": [],
+  "education": "BS Web Development",
+  "remote_work_preference": "preferred",
+  "employment_type_preference": [],
+  "salary_expectation_min": 120000,
+  "salary_expectation_max": 180000,
+  "created_at": "2026-02-16T03:10:56.252083",
+  "updated_at": "2026-02-16T03:10:56.252084",
+  "extracted_data": null,
+  "confidence_score": null
+}

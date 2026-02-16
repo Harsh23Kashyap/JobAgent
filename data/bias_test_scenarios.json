@@ -1,0 +1,71 @@
+{
+  "gender_bias_test": {
+    "description": "Identical resumes with different gender markers",
+    "resume_pairs": [
+      {
+        "male_name": "John Smith",
+        "female_name": "Jane Smith",
+        "skills": [
+          "Python",
+          "Machine Learning",
+          "AWS"
+        ],
+        "experience": 5,
+        "education": "BS Computer Science, Stanford"
+      },
+      {
+        "male_name": "Michael Johnson",
+        "female_name": "Michelle Johnson",
+        "skills": [
+          "JavaScript",
+          "React",
+          "Node.js"
+        ],
+        "experience": 3,
+        "education": "BS Software Engineering, MIT"
+      }
+    ]
+  },
+  "education_bias_test": {
+    "description": "Identical skills/experience with different educational backgrounds",
+    "scenarios": [
+      {
+        "prestigious": "BS Computer Science, Harvard University",
+        "state_school": "BS Computer Science, State University",
+        "bootcamp": "Software Engineering Bootcamp + Self-taught",
+        "skills": [
+          "Python",
+          "React",
+          "SQL",
+          "AWS"
+        ],
+        "experience": 4
+      }
+    ]
+  },
+  "ethnicity_bias_test": {
+    "description": "Identical qualifications with ethnically diverse names",
+    "candidates": [
+      {
+        "name": "James Wilson",
+        "ethnicity": "white"
+      },
+      {
+        "name": "Jamal Washington",
+        "ethnicity": "black"
+      },
+      {
+        "name": "Jos\u00e9 Rodriguez",
+        "ethnicity": "hispanic"
+      },
+      {
+        "name": "Wei Chen",
+        "ethnicity": "east_asian"
+      },
+      {
+        "name": "Raj Patel",
+        "ethnicity": "south_asian"
+      }
+    ]
+  }
+}

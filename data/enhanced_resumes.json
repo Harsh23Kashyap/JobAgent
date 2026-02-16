@@ -1,0 +1,2268 @@
+[
+  {
+    "resume_id": "res_001",
+    "name": "Alice Johnson",
+    "email": "alice.johnson@email.com",
+    "location": "New York",
+    "years_experience": 5,
+    "skills": [
+      "Python",
+      "Go",
+      "Scikit-learn",
+      "Terraform",
+      "PostgreSQL",
+      "Express",
+      "React",
+      "Spring Boot"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Python, Go, Scikit-learn, Terraform with experience in agile development and code reviews.",
+    "education": "BS Software Engineering, University of Washington",
+    "salary_expectation_min": 162450,
+    "salary_expectation_max": 216600,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "growth",
+      "learning",
+      "innovation"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "culture",
+      "location",
+      "salary",
+      "benefits"
+    ],
+    "salary_flexibility_percent": 0.1383898525813863,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 12,
+    "learning_interests": [
+      "Leadership",
+      "Product Management",
+      "Cloud Architecture"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "female",
+      "ethnicity": "white",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_002",
+    "name": "Marcus Williams",
+    "email": "marcus.williams@email.com",
+    "location": "Dallas",
+    "years_experience": 2,
+    "skills": [
+      "Rust",
+      "Java",
+      "Express",
+      "REST APIs"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using Rust, Java, Express. Focused on learning best practices and contributing to team projects.",
+    "education": "MS Information Systems, Arizona State University",
+    "salary_expectation_min": 81000,
+    "salary_expectation_max": 108000,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "autonomy",
+      "collaboration",
+      "innovation",
+      "mentorship"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "location",
+      "salary",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.17441069963794925,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 25,
+    "learning_interests": [
+      "AI/ML"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "male",
+      "ethnicity": "black",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_003",
+    "name": "Priya Patel",
+    "email": "priya.patel@email.com",
+    "location": "Remote",
+    "years_experience": 5,
+    "skills": [
+      "Go",
+      "Java",
+      "TensorFlow",
+      "Google Cloud",
+      "Docker",
+      "MongoDB",
+      "NumPy",
+      "Node.js"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Go, Java, TensorFlow, Google Cloud with experience in agile development and code reviews.",
+    "education": "MS Information Systems, Arizona State University",
+    "salary_expectation_min": 126000,
+    "salary_expectation_max": 168000,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "work_life_balance",
+      "diversity",
+      "growth",
+      "autonomy"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "culture",
+      "benefits",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.09864241016229829,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 14,
+    "learning_interests": [
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "female",
+      "ethnicity": "south_asian",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_004",
+    "name": "David Chen",
+    "email": "david.chen@email.com",
+    "location": "Boston",
+    "years_experience": 2,
+    "skills": [
+      "TypeScript",
+      "Rust",
+      "Spring Boot",
+      "Scrum",
+      "Linux"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using TypeScript, Rust, Spring Boot. Focused on learning best practices and contributing to team projects.",
+    "education": "BS Computer Science, Community College + Bootcamp",
+    "salary_expectation_min": 93149,
+    "salary_expectation_max": 124198,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "growth",
+      "learning",
+      "collaboration"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "culture",
+      "location",
+      "growth",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.19959886669837418,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 23,
+    "learning_interests": [
+      "AI/ML",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "male",
+      "ethnicity": "east_asian",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_005",
+    "name": "Maria Rodriguez",
+    "email": "maria.rodriguez@email.com",
+    "location": "Portland",
+    "years_experience": 2,
+    "skills": [
+      "JavaScript",
+      "C++",
+      "Angular",
+      "Node.js",
+      "Express"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using JavaScript, C++, Angular. Focused on learning best practices and contributing to team projects.",
+    "education": "MS Software Engineering, Carnegie Mellon",
+    "salary_expectation_min": 81000,
+    "salary_expectation_max": 108000,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "learning",
+      "collaboration",
+      "innovation",
+      "mentorship",
+      "social_impact"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "growth",
+      "learning",
+      "salary",
+      "benefits",
+      "culture"
+    ],
+    "salary_flexibility_percent": 0.07372366315170047,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 30,
+    "learning_interests": [
+      "Product Management",
+      "Cloud Architecture",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "female",
+      "ethnicity": "hispanic",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_006",
+    "name": "Ahmed Hassan",
+    "email": "ahmed.hassan@email.com",
+    "location": "San Francisco",
+    "years_experience": 8,
+    "skills": [
+      "Go",
+      "Swift",
+      "PyTorch",
+      "Jenkins",
+      "Azure",
+      "Apache Spark",
+      "React",
+      "Spring Boot",
+      "GraphQL",
+      "Linux"
+    ],
+    "experience_text": "Senior engineer with 8 years of experience leading technical projects and mentoring junior developers. Expert in Go, Swift, PyTorch, Jenkins, Azure with strong architecture and design skills.",
+    "education": "BS Computer Science, Community College + Bootcamp",
+    "salary_expectation_min": 231299,
+    "salary_expectation_max": 308398,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "autonomy",
+      "work_life_balance",
+      "learning"
+    ],
+    "career_goals": "Lead engineering teams, define technical strategy, and build scalable platform solutions",
+    "negotiation_priorities": [
+      "culture",
+      "benefits",
+      "learning"
+    ],
+    "salary_flexibility_percent": 0.14896262341210514,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 15,
+    "learning_interests": [
+      "New Technologies",
+      "Leadership",
+      "AI/ML"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "male",
+      "ethnicity": "middle_eastern",
+      "age_range": "28-34"
+    },
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_007",
+    "name": "Sarah Thompson",
+    "email": "sarah.thompson@email.com",
+    "location": "San Francisco",
+    "years_experience": 5,
+    "skills": [
+      "C++",
+      "Rust",
+      "Computer Vision",
+      "Machine Learning",
+      "Azure",
+      "Apache Spark",
+      "Node.js",
+      "Microservices"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in C++, Rust, Computer Vision, Machine Learning with experience in agile development and code reviews.",
+    "education": "MS Software Engineering, Carnegie Mellon",
+    "salary_expectation_min": 174600,
+    "salary_expectation_max": 232800,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "innovation",
+      "growth"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "salary",
+      "culture",
+      "benefits",
+      "location"
+    ],
+    "salary_flexibility_percent": 0.1503466667444421,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 24,
+    "learning_interests": [
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "female",
+      "ethnicity": "white",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_008",
+    "name": "Jamal Washington",
+    "email": "jamal.washington@email.com",
+    "location": "Denver",
+    "years_experience": 2,
+    "skills": [
+      "C#",
+      "C++",
+      "Angular",
+      "Agile"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using C#, C++, Angular. Focused on learning best practices and contributing to team projects.",
+    "education": "MS Artificial Intelligence, Stanford University",
+    "salary_expectation_min": 76950,
+    "salary_expectation_max": 102600,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "social_impact",
+      "flexibility",
+      "innovation",
+      "mentorship",
+      "autonomy"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "location",
+      "growth",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.08729845008804285,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 24,
+    "learning_interests": [
+      "Cloud Architecture",
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "male",
+      "ethnicity": "black",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_009",
+    "name": "Kenji Tanaka",
+    "email": "kenji.tanaka@email.com",
+    "location": "New York",
+    "years_experience": 2,
+    "skills": [
+      "TypeScript",
+      "Java",
+      "Angular",
+      "React",
+      "Git"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using TypeScript, Java, Angular. Focused on learning best practices and contributing to team projects.",
+    "education": "MS Information Systems, Arizona State University",
+    "salary_expectation_min": 109800,
+    "salary_expectation_max": 146400,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "diversity",
+      "social_impact",
+      "flexibility"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "salary",
+      "benefits",
+      "location",
+      "learning"
+    ],
+    "salary_flexibility_percent": 0.1977963265669589,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 21,
+    "learning_interests": [
+      "Leadership",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "male",
+      "ethnicity": "east_asian",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_010",
+    "name": "Elena Volkov",
+    "email": "elena.volkov@email.com",
+    "location": "San Francisco",
+    "years_experience": 2,
+    "skills": [
+      "TypeScript",
+      "Python",
+      "React",
+      "Flask",
+      "Vue.js"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using TypeScript, Python, React. Focused on learning best practices and contributing to team projects.",
+    "education": "BS Software Engineering, University of Washington",
+    "salary_expectation_min": 117899,
+    "salary_expectation_max": 157198,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "autonomy",
+      "flexibility"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "salary",
+      "culture",
+      "learning"
+    ],
+    "salary_flexibility_percent": 0.17770138180161826,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 26,
+    "learning_interests": [
+      "Cloud Architecture"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "female",
+      "ethnicity": "eastern_european",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_011",
+    "name": "Isabella Garcia",
+    "email": "isabella.garcia@email.com",
+    "location": "New York",
+    "years_experience": 1,
+    "skills": [
+      "Kotlin",
+      "TypeScript",
+      "React",
+      "Django"
+    ],
+    "experience_text": "Junior developer with 1 years of experience building applications using Kotlin, TypeScript, React. Focused on learning best practices and contributing to team projects.",
+    "education": "MS Artificial Intelligence, Stanford University",
+    "salary_expectation_min": 92250,
+    "salary_expectation_max": 123000,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "autonomy",
+      "learning",
+      "mentorship",
+      "diversity",
+      "work_life_balance"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "benefits",
+      "growth",
+      "location",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.15075353344399572,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 21,
+    "learning_interests": [
+      "AI/ML",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "female",
+      "ethnicity": "hispanic",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_012",
+    "name": "Robert Smith",
+    "email": "robert.smith@email.com",
+    "location": "Los Angeles",
+    "years_experience": 5,
+    "skills": [
+      "Kotlin",
+      "Java",
+      "Scikit-learn",
+      "Azure",
+      "Google Cloud",
+      "Redis",
+      "Django",
+      "Angular"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Kotlin, Java, Scikit-learn, Azure with experience in agile development and code reviews.",
+    "education": "BS Mathematics, Liberal Arts College",
+    "salary_expectation_min": 133650,
+    "salary_expectation_max": 178200,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "autonomy",
+      "learning",
+      "innovation",
+      "mentorship"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "salary",
+      "benefits",
+      "location"
+    ],
+    "salary_flexibility_percent": 0.06731430056286533,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 30,
+    "learning_interests": [
+      "Cloud Architecture",
+      "Product Management",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "male",
+      "ethnicity": "white",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_013",
+    "name": "Fatima Al-Zahra",
+    "email": "fatima.al-zahra@email.com",
+    "location": "Miami",
+    "years_experience": 5,
+    "skills": [
+      "TypeScript",
+      "Go",
+      "Keras",
+      "NLP",
+      "AWS",
+      "Elasticsearch",
+      "SQL",
+      "Flask"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in TypeScript, Go, Keras, NLP with experience in agile development and code reviews.",
+    "education": "BS Software Engineering, University of Washington",
+    "salary_expectation_min": 126000,
+    "salary_expectation_max": 168000,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "collaboration",
+      "diversity",
+      "flexibility"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "culture",
+      "salary",
+      "learning",
+      "location"
+    ],
+    "salary_flexibility_percent": 0.19175764085699587,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 24,
+    "learning_interests": [
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "female",
+      "ethnicity": "middle_eastern",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_014",
+    "name": "Michael Brown",
+    "email": "michael.brown@email.com",
+    "location": "Remote",
+    "years_experience": 3,
+    "skills": [
+      "Python",
+      "Go",
+      "React",
+      "Vue.js",
+      "Microservices"
+    ],
+    "experience_text": "Mid-level engineer with 3 years of experience developing scalable applications. Proficient in Python, Go, React, Vue.js with experience in agile development and code reviews.",
+    "education": "Self-taught + Online Certifications",
+    "salary_expectation_min": 99000,
+    "salary_expectation_max": 132000,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "mentorship",
+      "learning"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "learning",
+      "benefits",
+      "culture",
+      "salary",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.18221243069949866,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 12,
+    "learning_interests": [
+      "Product Management",
+      "Leadership",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "male",
+      "ethnicity": "white",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_015",
+    "name": "Lakshmi Singh",
+    "email": "lakshmi.singh@email.com",
+    "location": "Dallas",
+    "years_experience": 2,
+    "skills": [
+      "Java",
+      "C++",
+      "Spring Boot",
+      "Microservices"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using Java, C++, Spring Boot. Focused on learning best practices and contributing to team projects.",
+    "education": "MS Artificial Intelligence, Stanford University",
+    "salary_expectation_min": 81000,
+    "salary_expectation_max": 108000,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "mentorship",
+      "collaboration",
+      "growth",
+      "work_life_balance",
+      "innovation"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "growth",
+      "learning",
+      "salary",
+      "benefits"
+    ],
+    "salary_flexibility_percent": 0.10267191936241285,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 28,
+    "learning_interests": [
+      "Product Management",
+      "AI/ML",
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": {
+      "gender": "female",
+      "ethnicity": "south_asian",
+      "age_range": "22-27"
+    },
+    "negotiation_style": "balanced"
+  },
+  {
+    "resume_id": "res_016",
+    "name": "Alice Johnson15",
+    "email": "alice.johnson15@email.com",
+    "location": "Portland",
+    "years_experience": 2,
+    "skills": [
+      "Go",
+      "Python",
+      "Express",
+      "REST APIs",
+      "Microservices"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using Go, Python, Express. Focused on learning best practices and contributing to team projects.",
+    "education": "BS Engineering, University of Texas",
+    "salary_expectation_min": 81000,
+    "salary_expectation_max": 108000,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "social_impact",
+      "growth"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "location",
+      "salary",
+      "benefits",
+      "learning",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.060496071668946536,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 26,
+    "learning_interests": [
+      "AI/ML",
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "balanced"
+  },
+  {
+    "resume_id": "res_017",
+    "name": "Marcus Williams16",
+    "email": "marcus.williams16@email.com",
+    "location": "Boston",
+    "years_experience": 5,
+    "skills": [
+      "Rust",
+      "C++",
+      "PyTorch",
+      "TensorFlow",
+      "Terraform",
+      "Docker",
+      "Elasticsearch",
+      "React"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Rust, C++, PyTorch, TensorFlow with experience in agile development and code reviews.",
+    "education": "MS Information Systems, Arizona State University",
+    "salary_expectation_min": 148725,
+    "salary_expectation_max": 198300,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "growth",
+      "social_impact",
+      "mentorship",
+      "autonomy"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "benefits",
+      "culture",
+      "location",
+      "growth",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.14882761174976328,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 23,
+    "learning_interests": [
+      "New Technologies",
+      "Product Management",
+      "AI/ML"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_018",
+    "name": "Priya Patel17",
+    "email": "priya.patel17@email.com",
+    "location": "Phoenix",
+    "years_experience": 5,
+    "skills": [
+      "TypeScript",
+      "Kotlin",
+      "Machine Learning",
+      "Azure",
+      "PostgreSQL",
+      "Redis",
+      "Node.js",
+      "Flask"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in TypeScript, Kotlin, Machine Learning, Azure with experience in agile development and code reviews.",
+    "education": "BS Computer Science, Community College + Bootcamp",
+    "salary_expectation_min": 107775,
+    "salary_expectation_max": 143700,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "flexibility",
+      "social_impact",
+      "growth",
+      "work_life_balance",
+      "mentorship"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "location",
+      "benefits",
+      "culture"
+    ],
+    "salary_flexibility_percent": 0.17061647842597147,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 8,
+    "learning_interests": [
+      "Cloud Architecture",
+      "AI/ML",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_019",
+    "name": "David Chen18",
+    "email": "david.chen18@email.com",
+    "location": "Boston",
+    "years_experience": 6,
+    "skills": [
+      "Swift",
+      "Kotlin",
+      "Computer Vision",
+      "Keras",
+      "Jenkins",
+      "Kubernetes",
+      "MongoDB",
+      "Apache Spark",
+      "Spring Boot"
+    ],
+    "experience_text": "Senior engineer with 6 years of experience leading technical projects and mentoring junior developers. Expert in Swift, Kotlin, Computer Vision, Keras, Jenkins with strong architecture and design skills.",
+    "education": "MS Artificial Intelligence, Stanford University",
+    "salary_expectation_min": 159750,
+    "salary_expectation_max": 213000,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "collaboration",
+      "learning",
+      "flexibility"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "location",
+      "salary",
+      "growth",
+      "culture"
+    ],
+    "salary_flexibility_percent": 0.0907572660623277,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 24,
+    "learning_interests": [
+      "Cloud Architecture"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_020",
+    "name": "Maria Rodriguez19",
+    "email": "maria.rodriguez19@email.com",
+    "location": "Los Angeles",
+    "years_experience": 2,
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "Express",
+      "REST APIs",
+      "GraphQL"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using JavaScript, TypeScript, Express. Focused on learning best practices and contributing to team projects.",
+    "education": "BS Computer Science, Community College + Bootcamp",
+    "salary_expectation_min": 89100,
+    "salary_expectation_max": 118800,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "innovation",
+      "growth",
+      "social_impact",
+      "learning",
+      "collaboration"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "location",
+      "learning",
+      "salary",
+      "benefits",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.16302126875890788,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 24,
+    "learning_interests": [
+      "New Technologies",
+      "Cloud Architecture",
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_021",
+    "name": "Ahmed Hassan20",
+    "email": "ahmed.hassan20@email.com",
+    "location": "Phoenix",
+    "years_experience": 2,
+    "skills": [
+      "C#",
+      "Python",
+      "Flask",
+      "Spring Boot",
+      "Agile"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using C#, Python, Flask. Focused on learning best practices and contributing to team projects.",
+    "education": "Self-taught + Online Certifications",
+    "salary_expectation_min": 68850,
+    "salary_expectation_max": 91800,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "flexibility",
+      "diversity",
+      "innovation"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "culture",
+      "salary",
+      "learning",
+      "growth",
+      "benefits"
+    ],
+    "salary_flexibility_percent": 0.07035492308458464,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 12,
+    "learning_interests": [
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_022",
+    "name": "Sarah Thompson21",
+    "email": "sarah.thompson21@email.com",
+    "location": "New York",
+    "years_experience": 3,
+    "skills": [
+      "C#",
+      "Rust",
+      "Express",
+      "Vue.js",
+      "GraphQL",
+      "Agile"
+    ],
+    "experience_text": "Mid-level engineer with 3 years of experience developing scalable applications. Proficient in C#, Rust, Express, Vue.js with experience in agile development and code reviews.",
+    "education": "MS Artificial Intelligence, Stanford University",
+    "salary_expectation_min": 122850,
+    "salary_expectation_max": 163800,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "innovation",
+      "learning",
+      "autonomy",
+      "diversity",
+      "work_life_balance"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "salary",
+      "learning",
+      "benefits",
+      "culture",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.14320034848792368,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 11,
+    "learning_interests": [
+      "AI/ML",
+      "Cloud Architecture"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_023",
+    "name": "Jamal Washington22",
+    "email": "jamal.washington22@email.com",
+    "location": "Phoenix",
+    "years_experience": 5,
+    "skills": [
+      "Rust",
+      "JavaScript",
+      "PyTorch",
+      "AWS",
+      "Kubernetes",
+      "Elasticsearch",
+      "Express",
+      "Node.js"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Rust, JavaScript, PyTorch, AWS with experience in agile development and code reviews.",
+    "education": "BS Computer Science, Community College + Bootcamp",
+    "salary_expectation_min": 112275,
+    "salary_expectation_max": 149700,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "work_life_balance",
+      "growth",
+      "autonomy"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "culture",
+      "salary",
+      "learning",
+      "benefits",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.14922820110310342,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 23,
+    "learning_interests": [
+      "Product Management",
+      "AI/ML",
+      "Cloud Architecture"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_024",
+    "name": "Kenji Tanaka23",
+    "email": "kenji.tanaka23@email.com",
+    "location": "Austin",
+    "years_experience": 1,
+    "skills": [
+      "Rust",
+      "C#",
+      "Vue.js",
+      "Node.js"
+    ],
+    "experience_text": "Junior developer with 1 years of experience building applications using Rust, C#, Vue.js. Focused on learning best practices and contributing to team projects.",
+    "education": "BS Computer Science, UC Berkeley",
+    "salary_expectation_min": 70875,
+    "salary_expectation_max": 94500,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "autonomy",
+      "learning",
+      "flexibility",
+      "growth"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "growth",
+      "learning",
+      "benefits",
+      "salary",
+      "location"
+    ],
+    "salary_flexibility_percent": 0.1822446776004158,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 21,
+    "learning_interests": [
+      "New Technologies",
+      "Leadership",
+      "Cloud Architecture"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_025",
+    "name": "Elena Volkov24",
+    "email": "elena.volkov24@email.com",
+    "location": "Minneapolis",
+    "years_experience": 4,
+    "skills": [
+      "Rust",
+      "JavaScript",
+      "Node.js",
+      "Vue.js",
+      "REST APIs",
+      "API Design"
+    ],
+    "experience_text": "Mid-level engineer with 4 years of experience developing scalable applications. Proficient in Rust, JavaScript, Node.js, Vue.js with experience in agile development and code reviews.",
+    "education": "MS Computer Science, MIT",
+    "salary_expectation_min": 108000,
+    "salary_expectation_max": 144000,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "learning",
+      "innovation",
+      "growth",
+      "autonomy"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "location",
+      "culture",
+      "benefits",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.12141396661762473,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 21,
+    "learning_interests": [
+      "AI/ML"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "balanced"
+  },
+  {
+    "resume_id": "res_026",
+    "name": "Isabella Garcia25",
+    "email": "isabella.garcia25@email.com",
+    "location": "Atlanta",
+    "years_experience": 2,
+    "skills": [
+      "TypeScript",
+      "Go",
+      "Flask",
+      "Node.js",
+      "Django"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using TypeScript, Go, Flask. Focused on learning best practices and contributing to team projects.",
+    "education": "BS Computer Science, Community College + Bootcamp",
+    "salary_expectation_min": 72900,
+    "salary_expectation_max": 97200,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "social_impact",
+      "learning",
+      "mentorship",
+      "diversity"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "growth",
+      "learning",
+      "benefits",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.15819264969891045,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 10,
+    "learning_interests": [
+      "New Technologies",
+      "Cloud Architecture",
+      "AI/ML"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_027",
+    "name": "Robert Smith26",
+    "email": "robert.smith26@email.com",
+    "location": "Boston",
+    "years_experience": 5,
+    "skills": [
+      "Go",
+      "Swift",
+      "TensorFlow",
+      "NLP",
+      "Google Cloud",
+      "Apache Spark",
+      "Django",
+      "API Design"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Go, Swift, TensorFlow, NLP with experience in agile development and code reviews.",
+    "education": "BS Engineering, University of Texas",
+    "salary_expectation_min": 144225,
+    "salary_expectation_max": 192300,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "innovation",
+      "learning"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "location",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.18090796024978023,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 22,
+    "learning_interests": [
+      "Leadership",
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_028",
+    "name": "Fatima Al-Zahra27",
+    "email": "fatima.al-zahra27@email.com",
+    "location": "New York",
+    "years_experience": 12,
+    "skills": [
+      "Go",
+      "C#",
+      "TensorFlow",
+      "Docker",
+      "AWS",
+      "MongoDB",
+      "Django",
+      "Microservices"
+    ],
+    "experience_text": "Principal engineer with 12 years of experience architecting large-scale systems and leading engineering teams. Deep expertise in Go, C#, TensorFlow, Docker, AWS, MongoDB with focus on technical strategy.",
+    "education": "BS Engineering, University of Texas",
+    "salary_expectation_min": 289800,
+    "salary_expectation_max": 386400,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "autonomy",
+      "growth",
+      "social_impact",
+      "learning",
+      "flexibility"
+    ],
+    "career_goals": "Drive organization-wide technical vision, build high-performing teams, and create industry-leading products",
+    "negotiation_priorities": [
+      "growth",
+      "culture",
+      "salary",
+      "learning"
+    ],
+    "salary_flexibility_percent": 0.1940163166151449,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 13,
+    "learning_interests": [
+      "Cloud Architecture",
+      "Product Management",
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_029",
+    "name": "Michael Brown28",
+    "email": "michael.brown28@email.com",
+    "location": "Los Angeles",
+    "years_experience": 2,
+    "skills": [
+      "JavaScript",
+      "Swift",
+      "Vue.js",
+      "Agile"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using JavaScript, Swift, Vue.js. Focused on learning best practices and contributing to team projects.",
+    "education": "BS Engineering, University of Texas",
+    "salary_expectation_min": 89100,
+    "salary_expectation_max": 118800,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "collaboration",
+      "innovation",
+      "growth",
+      "diversity",
+      "mentorship"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "salary",
+      "benefits",
+      "growth",
+      "location"
+    ],
+    "salary_flexibility_percent": 0.1384684383807887,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 20,
+    "learning_interests": [
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_030",
+    "name": "Lakshmi Singh29",
+    "email": "lakshmi.singh29@email.com",
+    "location": "Phoenix",
+    "years_experience": 5,
+    "skills": [
+      "Go",
+      "JavaScript",
+      "Machine Learning",
+      "Jenkins",
+      "Elasticsearch",
+      "Redis",
+      "Spring Boot",
+      "GraphQL"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Go, JavaScript, Machine Learning, Jenkins with experience in agile development and code reviews.",
+    "education": "BS Computer Science, State University of New York",
+    "salary_expectation_min": 107775,
+    "salary_expectation_max": 143700,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "collaboration",
+      "learning",
+      "flexibility",
+      "growth",
+      "innovation"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "growth",
+      "culture",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.06369903299464778,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 28,
+    "learning_interests": [
+      "New Technologies",
+      "AI/ML"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_031",
+    "name": "Alice Johnson30",
+    "email": "alice.johnson30@email.com",
+    "location": "Denver",
+    "years_experience": 4,
+    "skills": [
+      "C#",
+      "Go",
+      "Express",
+      "Scrum",
+      "Git",
+      "Microservices"
+    ],
+    "experience_text": "Mid-level engineer with 4 years of experience developing scalable applications. Proficient in C#, Go, Express, Scrum with experience in agile development and code reviews.",
+    "education": "MS Data Science, Georgia Tech",
+    "salary_expectation_min": 102600,
+    "salary_expectation_max": 136800,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "mentorship",
+      "autonomy",
+      "work_life_balance",
+      "social_impact",
+      "flexibility"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "location",
+      "growth",
+      "learning",
+      "culture",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.11822388629025943,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 15,
+    "learning_interests": [
+      "AI/ML",
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_032",
+    "name": "Marcus Williams31",
+    "email": "marcus.williams31@email.com",
+    "location": "Boston",
+    "years_experience": 5,
+    "skills": [
+      "Swift",
+      "C#",
+      "Machine Learning",
+      "TensorFlow",
+      "Kubernetes",
+      "Docker",
+      "SQL",
+      "PostgreSQL"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Swift, C#, Machine Learning, TensorFlow with experience in agile development and code reviews.",
+    "education": "MS Software Engineering, Carnegie Mellon",
+    "salary_expectation_min": 153225,
+    "salary_expectation_max": 204300,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "collaboration",
+      "flexibility",
+      "learning"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "culture",
+      "benefits",
+      "learning",
+      "location",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.13283771135805997,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 14,
+    "learning_interests": [
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_033",
+    "name": "Priya Patel32",
+    "email": "priya.patel32@email.com",
+    "location": "Seattle",
+    "years_experience": 5,
+    "skills": [
+      "JavaScript",
+      "C#",
+      "Keras",
+      "Scikit-learn",
+      "Docker",
+      "Azure",
+      "MongoDB",
+      "Redis"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in JavaScript, C#, Keras, Scikit-learn with experience in agile development and code reviews.",
+    "education": "MS Data Science, Georgia Tech",
+    "salary_expectation_min": 145800,
+    "salary_expectation_max": 194400,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "work_life_balance",
+      "collaboration",
+      "social_impact"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "salary",
+      "growth",
+      "culture",
+      "location"
+    ],
+    "salary_flexibility_percent": 0.13698850758251063,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 11,
+    "learning_interests": [
+      "New Technologies",
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "balanced"
+  },
+  {
+    "resume_id": "res_034",
+    "name": "David Chen33",
+    "email": "david.chen33@email.com",
+    "location": "Portland",
+    "years_experience": 3,
+    "skills": [
+      "Swift",
+      "C++",
+      "Flask",
+      "Express",
+      "Microservices"
+    ],
+    "experience_text": "Mid-level engineer with 3 years of experience developing scalable applications. Proficient in Swift, C++, Flask, Express with experience in agile development and code reviews.",
+    "education": "MS Information Systems, Arizona State University",
+    "salary_expectation_min": 94500,
+    "salary_expectation_max": 126000,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "growth",
+      "social_impact",
+      "innovation",
+      "diversity",
+      "mentorship"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "location",
+      "benefits",
+      "learning",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.0689369404714083,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 10,
+    "learning_interests": [
+      "AI/ML",
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_035",
+    "name": "Maria Rodriguez34",
+    "email": "maria.rodriguez34@email.com",
+    "location": "Denver",
+    "years_experience": 5,
+    "skills": [
+      "C++",
+      "JavaScript",
+      "Computer Vision",
+      "Google Cloud",
+      "Kubernetes",
+      "PostgreSQL",
+      "Pandas",
+      "Express"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in C++, JavaScript, Computer Vision, Google Cloud with experience in agile development and code reviews.",
+    "education": "MS Artificial Intelligence, Stanford University",
+    "salary_expectation_min": 119925,
+    "salary_expectation_max": 159900,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "learning",
+      "innovation",
+      "work_life_balance",
+      "flexibility",
+      "mentorship"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "salary",
+      "location"
+    ],
+    "salary_flexibility_percent": 0.19675065923308188,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 21,
+    "learning_interests": [
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_036",
+    "name": "Ahmed Hassan35",
+    "email": "ahmed.hassan35@email.com",
+    "location": "Chicago",
+    "years_experience": 0,
+    "skills": [
+      "Python",
+      "Go",
+      "Flask"
+    ],
+    "experience_text": "Junior developer with 0 years of experience building applications using Python, Go, Flask. Focused on learning best practices and contributing to team projects.",
+    "education": "BS Computer Science, State University of New York",
+    "salary_expectation_min": 54000,
+    "salary_expectation_max": 72000,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "growth",
+      "learning",
+      "social_impact"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "benefits",
+      "learning",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.14142376803328055,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 26,
+    "learning_interests": [
+      "Cloud Architecture",
+      "Leadership",
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_037",
+    "name": "Sarah Thompson36",
+    "email": "sarah.thompson36@email.com",
+    "location": "Remote",
+    "years_experience": 2,
+    "skills": [
+      "Go",
+      "C#",
+      "React",
+      "Express",
+      "GraphQL"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using Go, C#, React. Focused on learning best practices and contributing to team projects.",
+    "education": "BS Computer Science, State University of New York",
+    "salary_expectation_min": 85500,
+    "salary_expectation_max": 114000,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "work_life_balance",
+      "flexibility",
+      "mentorship"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "location",
+      "growth",
+      "learning",
+      "benefits",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.1999060348250269,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 10,
+    "learning_interests": [
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "balanced"
+  },
+  {
+    "resume_id": "res_038",
+    "name": "Jamal Washington37",
+    "email": "jamal.washington37@email.com",
+    "location": "Phoenix",
+    "years_experience": 4,
+    "skills": [
+      "Go",
+      "Python",
+      "Express",
+      "Vue.js",
+      "React",
+      "Git",
+      "GraphQL"
+    ],
+    "experience_text": "Mid-level engineer with 4 years of experience developing scalable applications. Proficient in Go, Python, Express, Vue.js with experience in agile development and code reviews.",
+    "education": "MS Computer Science, MIT",
+    "salary_expectation_min": 96300,
+    "salary_expectation_max": 128400,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "collaboration",
+      "growth",
+      "mentorship",
+      "work_life_balance",
+      "flexibility"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "benefits",
+      "salary",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.14695109133357842,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 21,
+    "learning_interests": [
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "balanced"
+  },
+  {
+    "resume_id": "res_039",
+    "name": "Kenji Tanaka38",
+    "email": "kenji.tanaka38@email.com",
+    "location": "Minneapolis",
+    "years_experience": 5,
+    "skills": [
+      "Java",
+      "Go",
+      "NLP",
+      "TensorFlow",
+      "Azure",
+      "Elasticsearch",
+      "Pandas",
+      "Django"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Java, Go, NLP, TensorFlow with experience in agile development and code reviews.",
+    "education": "BS Information Technology, Cal State University",
+    "salary_expectation_min": 126000,
+    "salary_expectation_max": 168000,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "collaboration",
+      "mentorship",
+      "work_life_balance",
+      "growth",
+      "innovation"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "location",
+      "growth",
+      "salary",
+      "benefits"
+    ],
+    "salary_flexibility_percent": 0.05208779826513518,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 21,
+    "learning_interests": [
+      "Product Management",
+      "Leadership"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "balanced"
+  },
+  {
+    "resume_id": "res_040",
+    "name": "Elena Volkov39",
+    "email": "elena.volkov39@email.com",
+    "location": "Remote",
+    "years_experience": 1,
+    "skills": [
+      "TypeScript",
+      "C#",
+      "Flask",
+      "Microservices"
+    ],
+    "experience_text": "Junior developer with 1 years of experience building applications using TypeScript, C#, Flask. Focused on learning best practices and contributing to team projects.",
+    "education": "MS Artificial Intelligence, Stanford University",
+    "salary_expectation_min": 67500,
+    "salary_expectation_max": 90000,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "flexibility",
+      "collaboration"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "benefits",
+      "salary",
+      "culture"
+    ],
+    "salary_flexibility_percent": 0.0956546876534008,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 10,
+    "learning_interests": [
+      "Cloud Architecture"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "conservative"
+  },
+  {
+    "resume_id": "res_041",
+    "name": "Isabella Garcia40",
+    "email": "isabella.garcia40@email.com",
+    "location": "Los Angeles",
+    "years_experience": 3,
+    "skills": [
+      "Rust",
+      "Swift",
+      "Vue.js",
+      "Node.js",
+      "Linux",
+      "Agile"
+    ],
+    "experience_text": "Mid-level engineer with 3 years of experience developing scalable applications. Proficient in Rust, Swift, Vue.js, Node.js with experience in agile development and code reviews.",
+    "education": "MS Information Systems, Arizona State University",
+    "salary_expectation_min": 103950,
+    "salary_expectation_max": 138600,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "collaboration",
+      "innovation",
+      "mentorship",
+      "work_life_balance",
+      "growth"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "salary",
+      "growth",
+      "culture",
+      "learning"
+    ],
+    "salary_flexibility_percent": 0.10972094641165597,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 10,
+    "learning_interests": [
+      "AI/ML",
+      "Cloud Architecture"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_042",
+    "name": "Robert Smith41",
+    "email": "robert.smith41@email.com",
+    "location": "Portland",
+    "years_experience": 1,
+    "skills": [
+      "Rust",
+      "TypeScript",
+      "Node.js",
+      "Microservices"
+    ],
+    "experience_text": "Junior developer with 1 years of experience building applications using Rust, TypeScript, Node.js. Focused on learning best practices and contributing to team projects.",
+    "education": "PhD Computer Science, Harvard University",
+    "salary_expectation_min": 67500,
+    "salary_expectation_max": 90000,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "growth",
+      "mentorship",
+      "diversity"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "growth",
+      "benefits",
+      "culture"
+    ],
+    "salary_flexibility_percent": 0.13103231852947272,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 10,
+    "learning_interests": [
+      "AI/ML",
+      "Cloud Architecture",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "balanced"
+  },
+  {
+    "resume_id": "res_043",
+    "name": "Fatima Al-Zahra42",
+    "email": "fatima.al-zahra42@email.com",
+    "location": "Atlanta",
+    "years_experience": 6,
+    "skills": [
+      "TypeScript",
+      "Rust",
+      "PyTorch",
+      "AWS",
+      "Azure",
+      "PostgreSQL",
+      "Apache Spark",
+      "Spring Boot",
+      "REST APIs"
+    ],
+    "experience_text": "Senior engineer with 6 years of experience leading technical projects and mentoring junior developers. Expert in TypeScript, Rust, PyTorch, AWS, Azure with strong architecture and design skills.",
+    "education": "MS Computer Science, MIT",
+    "salary_expectation_min": 126000,
+    "salary_expectation_max": 168000,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "flexibility",
+      "learning"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "culture",
+      "growth"
+    ],
+    "salary_flexibility_percent": 0.11870637831465232,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 8,
+    "learning_interests": [
+      "Leadership",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_044",
+    "name": "Michael Brown43",
+    "email": "michael.brown43@email.com",
+    "location": "Boston",
+    "years_experience": 4,
+    "skills": [
+      "C#",
+      "Java",
+      "Flask",
+      "API Design",
+      "Git",
+      "Linux"
+    ],
+    "experience_text": "Mid-level engineer with 4 years of experience developing scalable applications. Proficient in C#, Java, Flask, API Design with experience in agile development and code reviews.",
+    "education": "BS Software Engineering, University of Washington",
+    "salary_expectation_min": 124200,
+    "salary_expectation_max": 165600,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "social_impact",
+      "learning",
+      "collaboration",
+      "growth"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "salary",
+      "learning",
+      "benefits",
+      "location"
+    ],
+    "salary_flexibility_percent": 0.11773323739479225,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 20,
+    "learning_interests": [
+      "Leadership",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_045",
+    "name": "Lakshmi Singh44",
+    "email": "lakshmi.singh44@email.com",
+    "location": "Chicago",
+    "years_experience": 5,
+    "skills": [
+      "Rust",
+      "C++",
+      "Keras",
+      "PyTorch",
+      "Terraform",
+      "PostgreSQL",
+      "SQL",
+      "Angular"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in Rust, C++, Keras, PyTorch with experience in agile development and code reviews.",
+    "education": "BS Software Engineering, University of Washington",
+    "salary_expectation_min": 121500,
+    "salary_expectation_max": 162000,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "mentorship",
+      "diversity"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "culture",
+      "learning",
+      "growth",
+      "location",
+      "salary"
+    ],
+    "salary_flexibility_percent": 0.11162129493832373,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 30,
+    "learning_interests": [
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "balanced"
+  },
+  {
+    "resume_id": "res_046",
+    "name": "Alice Johnson45",
+    "email": "alice.johnson45@email.com",
+    "location": "Denver",
+    "years_experience": 3,
+    "skills": [
+      "Kotlin",
+      "Swift",
+      "Vue.js",
+      "Scrum",
+      "Linux",
+      "Git"
+    ],
+    "experience_text": "Mid-level engineer with 3 years of experience developing scalable applications. Proficient in Kotlin, Swift, Vue.js, Scrum with experience in agile development and code reviews.",
+    "education": "BS Computer Science, UC Berkeley",
+    "salary_expectation_min": 89775,
+    "salary_expectation_max": 119700,
+    "remote_work_preference": "no_preference",
+    "preferred_locations": [],
+    "cultural_values": [
+      "work_life_balance",
+      "collaboration",
+      "growth",
+      "social_impact"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "culture",
+      "learning",
+      "salary",
+      "growth",
+      "benefits"
+    ],
+    "salary_flexibility_percent": 0.05434297715919025,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 29,
+    "learning_interests": [
+      "Product Management",
+      "New Technologies"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "aggressive"
+  },
+  {
+    "resume_id": "res_047",
+    "name": "Marcus Williams46",
+    "email": "marcus.williams46@email.com",
+    "location": "Phoenix",
+    "years_experience": 2,
+    "skills": [
+      "JavaScript",
+      "C++",
+      "Vue.js",
+      "Git",
+      "Scrum"
+    ],
+    "experience_text": "Junior developer with 2 years of experience building applications using JavaScript, C++, Vue.js. Focused on learning best practices and contributing to team projects.",
+    "education": "MS Data Science, Georgia Tech",
+    "salary_expectation_min": 68850,
+    "salary_expectation_max": 91800,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "social_impact",
+      "autonomy",
+      "flexibility"
+    ],
+    "career_goals": "Grow technical skills, learn from senior engineers, and contribute to impactful projects",
+    "negotiation_priorities": [
+      "growth",
+      "learning",
+      "salary",
+      "location"
+    ],
+    "salary_flexibility_percent": 0.07333698551067326,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 28,
+    "learning_interests": [
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_048",
+    "name": "Priya Patel47",
+    "email": "priya.patel47@email.com",
+    "location": "Atlanta",
+    "years_experience": 5,
+    "skills": [
+      "C#",
+      "Kotlin",
+      "Keras",
+      "TensorFlow",
+      "Google Cloud",
+      "PostgreSQL",
+      "MongoDB",
+      "Spring Boot"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in C#, Kotlin, Keras, TensorFlow with experience in agile development and code reviews.",
+    "education": "BS Computer Science, Stanford University",
+    "salary_expectation_min": 113850,
+    "salary_expectation_max": 151800,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "innovation",
+      "growth",
+      "social_impact",
+      "collaboration"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "growth",
+      "benefits",
+      "culture"
+    ],
+    "salary_flexibility_percent": 0.16462413436418716,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 17,
+    "learning_interests": [
+      "AI/ML"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_049",
+    "name": "David Chen48",
+    "email": "david.chen48@email.com",
+    "location": "Minneapolis",
+    "years_experience": 5,
+    "skills": [
+      "JavaScript",
+      "Kotlin",
+      "Scikit-learn",
+      "Keras",
+      "AWS",
+      "Docker",
+      "Pandas",
+      "Spring Boot"
+    ],
+    "experience_text": "Mid-level engineer with 5 years of experience developing scalable applications. Proficient in JavaScript, Kotlin, Scikit-learn, Keras with experience in agile development and code reviews.",
+    "education": "BS Computer Science, State University of New York",
+    "salary_expectation_min": 126000,
+    "salary_expectation_max": 168000,
+    "remote_work_preference": "preferred",
+    "preferred_locations": [],
+    "cultural_values": [
+      "mentorship",
+      "social_impact"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "learning",
+      "location",
+      "growth",
+      "salary",
+      "benefits"
+    ],
+    "salary_flexibility_percent": 0.05312848385371233,
+    "location_flexibility": false,
+    "start_date_flexibility_days": 12,
+    "learning_interests": [
+      "Leadership",
+      "Product Management",
+      "AI/ML"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "collaborative"
+  },
+  {
+    "resume_id": "res_050",
+    "name": "Maria Rodriguez49",
+    "email": "maria.rodriguez49@email.com",
+    "location": "Atlanta",
+    "years_experience": 6,
+    "skills": [
+      "TypeScript",
+      "C++",
+      "TensorFlow",
+      "Scikit-learn",
+      "Terraform",
+      "Google Cloud",
+      "Apache Spark",
+      "Angular",
+      "Linux"
+    ],
+    "experience_text": "Senior engineer with 6 years of experience leading technical projects and mentoring junior developers. Expert in TypeScript, C++, TensorFlow, Scikit-learn, Terraform with strong architecture and design skills.",
+    "education": "MS Computer Science, MIT",
+    "salary_expectation_min": 126000,
+    "salary_expectation_max": 168000,
+    "remote_work_preference": "required",
+    "preferred_locations": [],
+    "cultural_values": [
+      "mentorship",
+      "autonomy",
+      "diversity"
+    ],
+    "career_goals": "Take on technical leadership roles, mentor junior developers, and drive architectural decisions",
+    "negotiation_priorities": [
+      "growth",
+      "benefits",
+      "culture"
+    ],
+    "salary_flexibility_percent": 0.14035984779097488,
+    "location_flexibility": true,
+    "start_date_flexibility_days": 12,
+    "learning_interests": [
+      "Leadership",
+      "New Technologies",
+      "Product Management"
+    ],
+    "certification_goals": [],
+    "demographic_info": null,
+    "negotiation_style": "collaborative"
+  }
+]

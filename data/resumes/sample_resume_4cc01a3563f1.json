@@ -1,0 +1,28 @@
+{
+  "resume_id": "sample_resume_4cc01a3563f1",
+  "full_name": "Emma Rodriguez",
+  "email": "emma.rodriguez@email.com",
+  "phone": "+1-555-1004",
+  "location": "San Francisco, CA",
+  "title": "Product Manager",
+  "summary": "Experienced product manager with 7 years in the industry.",
+  "total_years_experience": 7,
+  "experience_level": "senior",
+  "skills": [
+    "Agile",
+    "Scrum",
+    "Analytics",
+    "Strategy",
+    "Leadership"
+  ],
+  "certifications": [],
+  "education": "MBA",
+  "remote_work_preference": "preferred",
+  "employment_type_preference": [],
+  "salary_expectation_min": 150000,
+  "salary_expectation_max": 225000,
+  "created_at": "2026-02-16T03:10:56.252098",
+  "updated_at": "2026-02-16T03:10:56.252098",
+  "extracted_data": null,
+  "confidence_score": null
+}

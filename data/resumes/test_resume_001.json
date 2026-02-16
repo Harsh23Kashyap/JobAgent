@@ -1,0 +1,25 @@
+{
+  "resume_id": "test_resume_001",
+  "full_name": "Test User",
+  "email": "test@example.com",
+  "phone": null,
+  "location": "Test City",
+  "title": null,
+  "summary": null,
+  "total_years_experience": 3,
+  "experience_level": null,
+  "skills": [
+    "Python",
+    "FastAPI"
+  ],
+  "certifications": [],
+  "education": "BS Computer Science",
+  "remote_work_preference": null,
+  "employment_type_preference": [],
+  "salary_expectation_min": 70000,
+  "salary_expectation_max": 90000,
+  "created_at": "2026-02-16T04:15:51.708445",
+  "updated_at": "2026-02-16T04:15:51.708446",
+  "extracted_data": null,
+  "confidence_score": null
+}

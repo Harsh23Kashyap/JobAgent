@@ -1,0 +1,476 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="animate-fade-in-up">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800 flex items-center">
+                <i class="fas fa-file-alt text-blue-600 mr-3"></i>
+                Resume Management
+            </h1>
+            <p class="text-gray-600 mt-2">Upload, manage, and analyze candidate resumes</p>
+        </div>
+
+        {% if can_upload %}
+        <button onclick="document.getElementById('bulk-upload').click()"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center">
+            <i class="fas fa-plus mr-2"></i>Upload Resumes
+        </button>
+        <input type="file" id="bulk-upload" accept=".pdf" multiple class="hidden">
+        {% endif %}
+    </div>
+
+    <!-- Upload Area -->
+    {% if pdf_processing_enabled %}
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+        <div class="border-2 border-dashed border-blue-300 rounded-xl p-12 text-center drop-zone hover:border-blue-500 transition-colors">
+            <i class="fas fa-cloud-upload-alt text-blue-500 text-6xl mb-6"></i>
+            <div class="text-2xl font-semibold text-gray-700 mb-4">Drop Resume Files Here</div>
+            <div class="text-gray-500 mb-6">
+                Supports PDF files up to 50MB. AI will automatically extract candidate information.
+            </div>
+            <div class="flex justify-center gap-4">
+                <button onclick="document.getElementById('file-input').click()"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium transition-colors flex items-center">
+                    <i class="fas fa-file-plus mr-2"></i>Browse Files
+                </button>
+                <button class="bg-gray-600 hover:bg-gray-700 text-white px-8 py-3 rounded-lg font-medium transition-colors flex items-center"
+                        onclick="showBulkUploadModal()">
+                    <i class="fas fa-layer-group mr-2"></i>Bulk Upload
+                </button>
+            </div>
+            <input type="file" id="file-input" accept=".pdf" multiple class="hidden">
+        </div>
+
+        <!-- Upload Progress -->
+        <div id="upload-progress" class="mt-6 hidden">
+            <div class="bg-gray-200 rounded-full h-2 mb-4">
+                <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="upload-status" class="text-center text-gray-600">Preparing upload...</div>
+        </div>
+    </div>
+    {% else %}
+    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-8">
+        <div class="flex items-center">
+            <i class="fas fa-exclamation-triangle text-yellow-500 text-xl mr-3"></i>
+            <div>
+                <div class="font-semibold text-yellow-800">PDF Processing Disabled</div>
+                <div class="text-yellow-700">Enable PDF processing in configuration to upload resume files.</div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Resume Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div class="text-3xl font-bold text-blue-600 mb-2">{{ resumes|length }}</div>
+            <div class="text-gray-600">Total Resumes</div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div class="text-3xl font-bold text-green-600 mb-2">
+                {{ resumes|selectattr('skills')|list|length }}
+            </div>
+            <div class="text-gray-600">With Skills Data</div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div class="text-3xl font-bold text-purple-600 mb-2">
+                {{ resumes|selectattr('total_years_experience')|list|length }}
+            </div>
+            <div class="text-gray-600">With Experience</div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div class="text-3xl font-bold text-orange-600 mb-2">0</div>
+            <div class="text-gray-600">Recently Matched</div>
+        </div>
+    </div>
+
+    <!-- Filter and Search -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8" x-data="resumeFilters()">
+        <div class="flex flex-wrap gap-4 items-center justify-between mb-6">
+            <div class="flex gap-4">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    <input type="text" x-model="searchTerm" placeholder="Search resumes..."
+                           class="pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <select x-model="experienceFilter" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    <option value="">All Experience Levels</option>
+                    <option value="ENTRY">Entry Level</option>
+                    <option value="MID">Mid Level</option>
+                    <option value="SENIOR">Senior Level</option>
+                    <option value="EXECUTIVE">Executive</option>
+                </select>
+
+                <input type="text" x-model="skillsFilter" placeholder="Filter by skills..."
+                       class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div class="flex gap-2">
+                <button @click="resetFilters()" class="px-4 py-2 text-gray-600 border rounded-lg hover:bg-gray-50">
+                    <i class="fas fa-undo mr-2"></i>Reset
+                </button>
+                <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                    <i class="fas fa-download mr-2"></i>Export
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="flex gap-6 text-sm text-gray-600">
+            <span x-text="`Showing ${filteredResumes.length} of {{ resumes|length }} resumes`"></span>
+            <span x-show="searchTerm">• Search: "<span x-text="searchTerm"></span>"</span>
+            <span x-show="experienceFilter">• Experience: <span x-text="experienceFilter"></span></span>
+            <span x-show="skillsFilter">• Skills: "<span x-text="skillsFilter"></span>"</span>
+        </div>
+    </div>
+
+    <!-- Resume Grid -->
+    <div class="grid gap-6" x-data="resumeFilters()">
+        <template x-for="resume in filteredResumes" :key="resume.resume_id">
+            <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6 border-l-4 border-blue-500">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+                            <span x-text="(resume.full_name || 'U')[0]"></span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800" x-text="resume.full_name || 'Unknown Candidate'"></h3>
+                            <p class="text-gray-600" x-text="resume.title || 'No title specified'"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button @click="viewResumeDetails(resume)"
+                                class="px-3 py-1 bg-blue-100 text-blue-600 rounded-lg text-sm hover:bg-blue-200 transition-colors">
+                            <i class="fas fa-eye mr-1"></i>View
+                        </button>
+                        <button @click="findMatches(resume)"
+                                class="px-3 py-1 bg-purple-100 text-purple-600 rounded-lg text-sm hover:bg-purple-200 transition-colors">
+                            <i class="fas fa-search mr-1"></i>Match
+                        </button>
+                        <div class="relative" x-data="{ open: false }">
+                            <button @click="open = !open" class="px-3 py-1 bg-gray-100 text-gray-600 rounded-lg text-sm hover:bg-gray-200 transition-colors">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div x-show="open" @click.outside="open = false" x-transition
+                                 class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border py-2 z-10">
+                                <button @click="editResume(resume); open = false" class="w-full text-left px-4 py-2 hover:bg-gray-50">
+                                    <i class="fas fa-edit mr-2"></i>Edit Details
+                                </button>
+                                <button @click="downloadResume(resume); open = false" class="w-full text-left px-4 py-2 hover:bg-gray-50">
+                                    <i class="fas fa-download mr-2"></i>Download
+                                </button>
+                                <button @click="deleteResume(resume); open = false" class="w-full text-left px-4 py-2 hover:bg-gray-50 text-red-600">
+                                    <i class="fas fa-trash mr-2"></i>Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resume Details -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div class="flex items-center text-gray-600">
+                        <i class="fas fa-envelope text-blue-500 mr-2"></i>
+                        <span x-text="resume.email || 'No email'"></span>
+                    </div>
+                    <div class="flex items-center text-gray-600">
+                        <i class="fas fa-phone text-green-500 mr-2"></i>
+                        <span x-text="resume.phone || 'No phone'"></span>
+                    </div>
+                    <div class="flex items-center text-gray-600">
+                        <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+                        <span x-text="resume.location || 'No location'"></span>
+                    </div>
+                </div>
+
+                <!-- Experience and Skills -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <div class="text-sm text-gray-500 mb-1">Experience</div>
+                        <div class="flex items-center">
+                            <span class="font-semibold" x-text="resume.total_years_experience || '0'"></span>
+                            <span class="text-gray-600 ml-1">years</span>
+                            <span x-show="resume.experience_level" class="ml-3 px-2 py-1 bg-blue-100 text-blue-600 rounded text-xs" x-text="resume.experience_level"></span>
+                        </div>
+                    </div>
+                    <div x-show="resume.salary_expectation_min || resume.salary_expectation_max">
+                        <div class="text-sm text-gray-500 mb-1">Salary Expectation</div>
+                        <div class="font-semibold text-green-600">
+                            <span x-show="resume.salary_expectation_min">$<span x-text="(resume.salary_expectation_min/1000).toFixed(0)"></span>k</span>
+                            <span x-show="resume.salary_expectation_min && resume.salary_expectation_max"> - </span>
+                            <span x-show="resume.salary_expectation_max">$<span x-text="(resume.salary_expectation_max/1000).toFixed(0)"></span>k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Tags -->
+                <div x-show="resume.skills && resume.skills.length > 0">
+                    <div class="text-sm text-gray-500 mb-2">Skills</div>
+                    <div class="flex flex-wrap gap-2">
+                        <template x-for="skill in (resume.skills || []).slice(0, 8)" :key="skill">
+                            <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs" x-text="skill"></span>
+                        </template>
+                        <span x-show="resume.skills && resume.skills.length > 8"
+                              class="px-2 py-1 bg-gray-200 text-gray-600 rounded-full text-xs">
+                            +<span x-text="resume.skills.length - 8"></span> more
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div x-show="resume.summary" class="mt-4">
+                    <div class="text-sm text-gray-500 mb-1">Summary</div>
+                    <div class="text-gray-700 text-sm leading-relaxed" x-text="resume.summary"></div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Empty State -->
+        <div x-show="filteredResumes.length === 0" class="text-center py-12">
+            <i class="fas fa-file-alt text-gray-300 text-6xl mb-4"></i>
+            <div class="text-xl font-semibold text-gray-600 mb-2">No resumes found</div>
+            <div class="text-gray-500 mb-6">Try adjusting your search filters or upload some resumes to get started.</div>
+            {% if can_upload %}
+            <button onclick="document.getElementById('file-input').click()"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                Upload Your First Resume
+            </button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Resume Details Modal -->
+<div id="resume-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+        <div class="flex items-center justify-between p-6 border-b">
+            <h3 class="text-xl font-semibold">Resume Details</h3>
+            <button onclick="closeResumeModal()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div id="resume-details-content" class="p-6 overflow-y-auto" style="max-height: calc(90vh - 120px);">
+            <!-- Content will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+
+<script>
+    function resumeFilters() {
+        return {
+            searchTerm: '',
+            experienceFilter: '',
+            skillsFilter: '',
+            resumes: {{ resumes | tojson }},
+
+            get filteredResumes() {
+                let filtered = this.resumes;
+
+                // Search filter
+                if (this.searchTerm) {
+                    const term = this.searchTerm.toLowerCase();
+                    filtered = filtered.filter(resume =>
+                        (resume.full_name || '').toLowerCase().includes(term) ||
+                        (resume.title || '').toLowerCase().includes(term) ||
+                        (resume.email || '').toLowerCase().includes(term)
+                    );
+                }
+
+                // Experience filter
+                if (this.experienceFilter) {
+                    filtered = filtered.filter(resume => resume.experience_level === this.experienceFilter);
+                }
+
+                // Skills filter
+                if (this.skillsFilter) {
+                    const skills = this.skillsFilter.toLowerCase().split(',').map(s => s.trim());
+                    filtered = filtered.filter(resume => {
+                        if (!resume.skills) return false;
+                        return skills.some(skill =>
+                            resume.skills.some(resumeSkill =>
+                                resumeSkill.toLowerCase().includes(skill)
+                            )
+                        );
+                    });
+                }
+
+                return filtered;
+            },
+
+            resetFilters() {
+                this.searchTerm = '';
+                this.experienceFilter = '';
+                this.skillsFilter = '';
+            },
+
+            viewResumeDetails(resume) {
+                showResumeDetails(resume);
+            },
+
+            findMatches(resume) {
+                window.location.href = `/dashboard/matching?resume_id=${resume.resume_id}`;
+            },
+
+            editResume(resume) {
+                // Would open edit modal
+                console.log('Edit resume:', resume);
+            },
+
+            downloadResume(resume) {
+                // Would trigger download
+                console.log('Download resume:', resume);
+            },
+
+            deleteResume(resume) {
+                if (confirm('Are you sure you want to delete this resume?')) {
+                    // Would call API to delete
+                    console.log('Delete resume:', resume);
+                }
+            }
+        };
+    }
+
+    function showResumeDetails(resume) {
+        const modal = document.getElementById('resume-modal');
+        const content = document.getElementById('resume-details-content');
+
+        content.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">
+                            ${(resume.full_name || 'U')[0]}
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">${resume.full_name || 'Unknown Candidate'}</h2>
+                            <p class="text-lg text-gray-600">${resume.title || 'No title specified'}</p>
+                        </div>
+                    </div>
+
+                    ${resume.summary ? `
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-2">Professional Summary</h3>
+                        <p class="text-gray-700 leading-relaxed">${resume.summary}</p>
+                    </div>
+                    ` : ''}
+
+                    ${resume.skills && resume.skills.length > 0 ? `
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-3">Skills</h3>
+                        <div class="flex flex-wrap gap-2">
+                            ${resume.skills.map(skill =>
+                                `<span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">${skill}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    ${resume.education ? `
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-2">Education</h3>
+                        <p class="text-gray-700">${resume.education}</p>
+                    </div>
+                    ` : ''}
+
+                    ${resume.certifications && resume.certifications.length > 0 ? `
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-3">Certifications</h3>
+                        <ul class="space-y-1">
+                            ${resume.certifications.map(cert =>
+                                `<li class="text-gray-700">• ${cert}</li>`
+                            ).join('')}
+                        </ul>
+                    </div>
+                    ` : ''}
+                </div>
+
+                <div>
+                    <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                        <h3 class="text-lg font-semibold mb-4">Contact Information</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-blue-500 w-5 mr-3"></i>
+                                <span class="text-gray-700">${resume.email || 'Not provided'}</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-green-500 w-5 mr-3"></i>
+                                <span class="text-gray-700">${resume.phone || 'Not provided'}</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-red-500 w-5 mr-3"></i>
+                                <span class="text-gray-700">${resume.location || 'Not provided'}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                        <h3 class="text-lg font-semibold mb-4">Experience Details</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="text-sm text-gray-500">Total Experience</div>
+                                <div class="font-semibold">${resume.total_years_experience || 0} years</div>
+                            </div>
+                            ${resume.experience_level ? `
+                            <div>
+                                <div class="text-sm text-gray-500">Level</div>
+                                <div class="font-semibold">${resume.experience_level}</div>
+                            </div>
+                            ` : ''}
+                            ${resume.salary_expectation_min || resume.salary_expectation_max ? `
+                            <div>
+                                <div class="text-sm text-gray-500">Salary Expectation</div>
+                                <div class="font-semibold text-green-600">
+                                    ${resume.salary_expectation_min ? `$${(resume.salary_expectation_min/1000).toFixed(0)}k` : ''}
+                                    ${resume.salary_expectation_min && resume.salary_expectation_max ? ' - ' : ''}
+                                    ${resume.salary_expectation_max ? `$${(resume.salary_expectation_max/1000).toFixed(0)}k` : ''}
+                                </div>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button onclick="findMatches('${resume.resume_id}')"
+                                class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+                            <i class="fas fa-search mr-2"></i>Find Matches
+                        </button>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+                            <i class="fas fa-edit mr-2"></i>Edit Details
+                        </button>
+                        <button class="w-full bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+                            <i class="fas fa-download mr-2"></i>Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+    }
+
+    function closeResumeModal() {
+        document.getElementById('resume-modal').classList.add('hidden');
+    }
+
+    function findMatches(resumeId) {
+        window.location.href = `/dashboard/matching?resume_id=${resumeId}`;
+    }
+
+    // Handle file uploads
+    document.getElementById('file-input').addEventListener('change', function(e) {
+        handleFiles(e.target.files, document.querySelector('.drop-zone'));
+    });
+
+    document.getElementById('bulk-upload').addEventListener('change', function(e) {
+        handleFiles(e.target.files, document.querySelector('.drop-zone'));
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,28 @@
+{
+  "job_id": "sample_job_34005fe33f86",
+  "title": "Technical Product Manager",
+  "company": "InnovateLabs",
+  "location": "San Francisco, CA",
+  "description": "We are looking for a talented Technical Product Manager to join our growing team. The ideal candidate will have 6+ years of experience and strong skills in Product Strategy, Agile, Analytics.",
+  "employment_type": "full_time",
+  "experience_level": "senior",
+  "required_skills": [
+    "Product Strategy",
+    "Agile",
+    "Analytics",
+    "SQL",
+    "Leadership"
+  ],
+  "preferred_skills": [],
+  "min_years_experience": 6,
+  "education_requirements": null,
+  "remote_work_policy": null,
+  "salary_min": 150000,
+  "salary_max": 230000,
+  "currency": "USD",
+  "posted_at": "2026-02-16T03:10:56.253064",
+  "created_at": "2026-02-16T03:10:56.253064",
+  "updated_at": "2026-02-16T03:10:56.253065",
+  "scraped_from_url": null,
+  "last_scraped_at": null
+}

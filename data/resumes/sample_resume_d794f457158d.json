@@ -1,0 +1,28 @@
+{
+  "resume_id": "sample_resume_d794f457158d",
+  "full_name": "David Wilson",
+  "email": "david.wilson@email.com",
+  "phone": "+1-555-1003",
+  "location": "San Francisco, CA",
+  "title": "DevOps Engineer",
+  "summary": "Experienced devops engineer with 6 years in the industry.",
+  "total_years_experience": 6,
+  "experience_level": "senior",
+  "skills": [
+    "Kubernetes",
+    "Terraform",
+    "Jenkins",
+    "AWS",
+    "Linux"
+  ],
+  "certifications": [],
+  "education": "BS Information Technology",
+  "remote_work_preference": "preferred",
+  "employment_type_preference": [],
+  "salary_expectation_min": 140000,
+  "salary_expectation_max": 210000,
+  "created_at": "2026-02-16T03:10:56.252091",
+  "updated_at": "2026-02-16T03:10:56.252091",
+  "extracted_data": null,
+  "confidence_score": null
+}

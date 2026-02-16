@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} - Resume Matcher</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.10.2/cdn.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        /* Custom animations and styles */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="gradient-bg shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-search-plus text-white text-2xl mr-3"></i>
+                        <h1 class="text-white text-xl font-bold">Resume Matcher</h1>
+                    </div>
+                    <div class="hidden md:ml-8 md:flex md:space-x-8">
+                        <a href="/dashboard/" class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                        </a>
+                        <a href="/dashboard/resumes" class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-file-alt mr-2"></i>Resumes
+                        </a>
+                        <a href="/dashboard/jobs" class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-briefcase mr-2"></i>Jobs
+                        </a>
+                        <a href="/dashboard/matching" class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-magic mr-2"></i>Matching
+                        </a>
+                        <a href="/dashboard/analytics" class="text-white hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-chart-bar mr-2"></i>Analytics
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button x-data="{ open: false }" @click="open = !open" class="text-white hover:text-blue-200 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Feature status indicators -->
+                <div class="hidden lg:flex items-center space-x-2">
+                    {% if features.pdf_processing %}
+                    <div class="flex items-center bg-green-500 text-white px-2 py-1 rounded-full text-xs">
+                        <i class="fas fa-file-pdf mr-1"></i>PDF
+                    </div>
+                    {% endif %}
+
+                    {% if features.multi_modal_similarity %}
+                    <div class="flex items-center bg-purple-500 text-white px-2 py-1 rounded-full text-xs">
+                        <i class="fas fa-brain mr-1"></i>AI
+                    </div>
+                    {% endif %}
+
+                    {% if features.llm_integration %}
+                    <div class="flex items-center bg-blue-500 text-white px-2 py-1 rounded-full text-xs">
+                        <i class="fas fa-robot mr-1"></i>LLM
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Scripts -->
+    <script>
+        // Global utilities and functions
+        window.ResumeMatcherApp = {
+            // API helper functions
+            async apiCall(endpoint, options = {}) {
+                const response = await fetch(endpoint, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API call failed: ${response.statusText}`);
+                }
+
+                return await response.json();
+            },
+
+            // Notification system
+            showNotification(message, type = 'info') {
+                const notifications = document.getElementById('notifications');
+                if (!notifications) return;
+
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 animate-fade-in-up ${
+                    type === 'success' ? 'bg-green-500 text-white' :
+                    type === 'error' ? 'bg-red-500 text-white' :
+                    type === 'warning' ? 'bg-yellow-500 text-white' :
+                    'bg-blue-500 text-white'
+                }`;
+                notification.textContent = message;
+
+                notifications.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.remove();
+                }, 5000);
+            },
+
+            // Loading state management
+            setLoading(element, loading) {
+                if (loading) {
+                    element.disabled = true;
+                    element.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Loading...';
+                } else {
+                    element.disabled = false;
+                    element.innerHTML = element.getAttribute('data-original-text') || 'Submit';
+                }
+            },
+
+            // Format utilities
+            formatDate(dateString) {
+                return new Date(dateString).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            },
+
+            formatScore(score) {
+                return (score * 100).toFixed(1) + '%';
+            }
+        };
+
+        // Initialize tooltips and interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add loading states to buttons
+            document.querySelectorAll('button[type="submit"]').forEach(button => {
+                button.setAttribute('data-original-text', button.textContent);
+            });
+
+            // Initialize drag and drop zones
+            document.querySelectorAll('.drop-zone').forEach(initializeDropZone);
+        });
+
+        function initializeDropZone(dropZone) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            });
+
+            dropZone.addEventListener('drop', handleDrop, false);
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            function highlight() {
+                dropZone.classList.add('border-blue-500', 'bg-blue-50');
+            }
+
+            function unhighlight() {
+                dropZone.classList.remove('border-blue-500', 'bg-blue-50');
+            }
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files, dropZone);
+            }
+        }
+
+        function handleFiles(files, dropZone) {
+            Array.from(files).forEach(file => uploadFile(file, dropZone));
+        }
+
+        async function uploadFile(file, dropZone) {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/api/v1/upload/resume', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    window.ResumeMatcherApp.showNotification('File uploaded successfully!', 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    throw new Error(result.detail || 'Upload failed');
+                }
+            } catch (error) {
+                window.ResumeMatcherApp.showNotification('Upload failed: ' + error.message, 'error');
+            }
+        }
+    </script>
+
+    <!-- Notification container -->
+    <div id="notifications" class="fixed top-4 right-4 z-50"></div>
+</body>
+</html>

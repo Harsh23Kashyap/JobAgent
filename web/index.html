@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Matcher</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Precision-engineered career advancement platform">
+</head>
+<body>
+    <!-- Precision Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-brand">Resume Matcher</div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-section="match">Match</a>
+                <a href="#" class="nav-link" data-section="negotiate">Negotiate</a>
+                <a href="#" class="nav-link" data-section="analytics">Insights</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Architecture -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-container">
+                <h1 class="hero-title">Apply smarter.</h1>
+                <p class="hero-subtitle">Intelligent matching. Fair negotiations. Clear outcomes.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="showUploadSheet()">Upload Resume</button>
+                    <button class="btn btn-secondary" onclick="showJobSheet()">Post Position</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section class="dashboard" id="dashboard" style="display: none;">
+            <div class="dashboard-container">
+                <!-- Match Results -->
+                <div class="card match-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Your Matches</h2>
+                        <span class="match-count">Finding matches...</span>
+                    </div>
+                    <div class="match-list" id="matchList">
+                        <!-- Matches populate here -->
+                    </div>
+                </div>
+
+                <!-- Active Negotiations -->
+                <div class="card negotiation-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Negotiations</h2>
+                        <span class="status-indicator"></span>
+                    </div>
+                    <div class="negotiation-list" id="negotiationList">
+                        <!-- Negotiations populate here -->
+                    </div>
+                </div>
+
+                <!-- Market Insights -->
+                <div class="card insights-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Market Intelligence</h2>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-metric">
+                            <div class="metric-value" id="avgSalary">$0</div>
+                            <div class="metric-label">Market Average</div>
+                        </div>
+                        <div class="insight-metric">
+                            <div class="metric-value" id="successRate">0%</div>
+                            <div class="metric-label">Success Rate</div>
+                        </div>
+                        <div class="insight-metric">
+                            <div class="metric-value" id="avgTime">0.0h</div>
+                            <div class="metric-label">Avg Duration</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Negotiation Interface -->
+        <section class="negotiation" id="negotiation" style="display: none;">
+            <div class="negotiation-container">
+                <div class="negotiation-header">
+                    <button class="btn-back" onclick="showDashboard()">← Dashboard</button>
+                    <div class="negotiation-meta">
+                        <h2 class="negotiation-title">Senior Software Engineer</h2>
+                        <span class="company-name">TechCorp</span>
+                    </div>
+                    <div class="negotiation-status">
+                        <span class="status-badge active">Active</span>
+                    </div>
+                </div>
+
+                <div class="negotiation-content">
+                    <!-- Messages Panel -->
+                    <div class="messages-panel">
+                        <div class="messages-header">
+                            <h3>Messages</h3>
+                            <span class="round-counter">Round 1 of 3</span>
+                        </div>
+                        <div class="messages-list" id="messagesList">
+                            <!-- Messages appear here -->
+                        </div>
+                        <div class="message-composer">
+                            <textarea class="message-input" placeholder="Compose your response..." id="messageInput"></textarea>
+                            <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+
+                    <!-- Details Panel -->
+                    <div class="details-panel">
+                        <div class="position-details">
+                            <h3>Position Details</h3>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label">Salary Range</span>
+                                    <span class="detail-value">$130k - $170k</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Remote Policy</span>
+                                    <span class="detail-value">Hybrid (3 days)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Benefits</span>
+                                    <span class="detail-value">Comprehensive</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="fairness-monitor">
+                            <h3>Fairness Monitor</h3>
+                            <div class="fairness-display">
+                                <div class="score-ring">
+                                    <div class="score-value">94</div>
+                                </div>
+                                <div class="score-info">
+                                    <span class="score-label">Fairness Score</span>
+                                    <span class="score-status">Excellent</span>
+                                </div>
+                            </div>
+                            <div class="bias-alerts" id="biasAlerts">
+                                <!-- Bias alerts appear here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Upload Sheet - Layered Glass System -->
+    <div class="sheet" id="uploadSheet">
+        <div class="sheet-backdrop" onclick="closeSheet('uploadSheet')"></div>
+        <div class="sheet-panel">
+            <div class="sheet-header">
+                <h2 class="sheet-title">Upload Resume</h2>
+                <button class="sheet-close" onclick="closeSheet('uploadSheet')">×</button>
+            </div>
+            <div class="sheet-body">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📄</div>
+                    <p class="upload-text">Drop your resume here or tap to select</p>
+                    <p class="upload-hint">PDF, DOC, or DOCX • Maximum 10MB</p>
+                    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" hidden>
+                </div>
+
+                <div class="form-group salary-group">
+                    <label class="form-label">Expected Salary Range</label>
+                    <div class="salary-inputs">
+                        <div class="salary-input">
+                            <input
+                                type="text"
+                                class="salary-field"
+                                id="salaryMin"
+                                placeholder="120,000"
+                                data-type="currency"
+                            >
+                        </div>
+                        <span class="salary-separator">to</span>
+                        <div class="salary-input">
+                            <input
+                                type="text"
+                                class="salary-field"
+                                id="salaryMax"
+                                placeholder="160,000"
+                                data-type="currency"
+                            >
+                        </div>
+                    </div>
+                    <div class="salary-validation" id="salaryValidation"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Remote Work Preference</label>
+                    <select class="form-field" id="remotePreference">
+                        <option value="no_preference">No preference</option>
+                        <option value="required">Required</option>
+                        <option value="preferred">Preferred</option>
+                        <option value="not_preferred">Not preferred</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Career Priorities</label>
+                    <select class="form-field" id="careerPriorities">
+                        <option value="salary">Salary optimization</option>
+                        <option value="growth">Growth opportunities</option>
+                        <option value="culture">Company culture</option>
+                        <option value="balance">Work-life balance</option>
+                    </select>
+                </div>
+
+                <div class="sheet-actions">
+                    <button class="btn btn-secondary" onclick="closeSheet('uploadSheet')">Cancel</button>
+                    <button class="btn btn-primary" onclick="processResume()">Process Resume</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Sheet -->
+    <div class="sheet" id="jobSheet">
+        <div class="sheet-backdrop" onclick="closeSheet('jobSheet')"></div>
+        <div class="sheet-panel">
+            <div class="sheet-header">
+                <h2 class="sheet-title">Post Position</h2>
+                <button class="sheet-close" onclick="closeSheet('jobSheet')">×</button>
+            </div>
+            <div class="sheet-body">
+                <div class="form-group">
+                    <label class="form-label">Position Title</label>
+                    <input type="text" class="form-field" id="jobTitle" placeholder="Senior Software Engineer">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Company</label>
+                    <input type="text" class="form-field" id="company" placeholder="Your Company">
+                </div>
+
+                <div class="form-group salary-group">
+                    <label class="form-label">Salary Budget</label>
+                    <div class="salary-inputs">
+                        <div class="salary-input">
+                            <input
+                                type="text"
+                                class="salary-field"
+                                id="budgetMin"
+                                placeholder="130,000"
+                                data-type="currency"
+                            >
+                        </div>
+                        <span class="salary-separator">to</span>
+                        <div class="salary-input">
+                            <input
+                                type="text"
+                                class="salary-field"
+                                id="budgetMax"
+                                placeholder="170,000"
+                                data-type="currency"
+                            >
+                        </div>
+                    </div>
+                    <div class="salary-validation" id="budgetValidation"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Required Skills</label>
+                    <input type="text" class="form-field" id="skills" placeholder="Python, JavaScript, React, Node.js">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Experience Level</label>
+                    <select class="form-field" id="experienceLevel">
+                        <option value="3">3+ years</option>
+                        <option value="5">5+ years</option>
+                        <option value="7">7+ years</option>
+                        <option value="10">10+ years</option>
+                    </select>
+                </div>
+
+                <div class="sheet-actions">
+                    <button class="btn btn-secondary" onclick="closeSheet('jobSheet')">Cancel</button>
+                    <button class="btn btn-primary" onclick="processJob()">Find Candidates</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading States -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Processing...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

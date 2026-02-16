@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="animate-fade-in-up">
+    <!-- Welcome Header -->
+    <div class="glass-effect rounded-2xl p-8 mb-8">
+        <div class="text-center">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-magic text-purple-600 mr-3"></i>
+                Intelligent Resume Matcher
+            </h1>
+            <p class="text-xl text-gray-600 mb-6">
+                Advanced AI-powered resume and job matching with multi-modal analysis
+            </p>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-4">
+                {% if features.pdf_processing %}
+                <a href="/dashboard/resumes" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center">
+                    <i class="fas fa-upload mr-2"></i>Upload Resume
+                </a>
+                {% endif %}
+
+                {% if features.job_url_parsing %}
+                <a href="/dashboard/jobs" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center">
+                    <i class="fas fa-link mr-2"></i>Add Job URL
+                </a>
+                {% endif %}
+
+                {% if features.multi_modal_similarity %}
+                <a href="/dashboard/matching" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center">
+                    <i class="fas fa-search-plus mr-2"></i>Find Matches
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- System Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="metric-card rounded-xl p-6 text-center animate-pulse-glow">
+            <div class="text-3xl font-bold mb-2">{{ stats.total_resumes }}</div>
+            <div class="text-sm opacity-90">
+                <i class="fas fa-file-alt mr-1"></i>Total Resumes
+            </div>
+        </div>
+
+        <div class="metric-card rounded-xl p-6 text-center" style="animation-delay: 0.1s;">
+            <div class="text-3xl font-bold mb-2">{{ stats.total_jobs }}</div>
+            <div class="text-sm opacity-90">
+                <i class="fas fa-briefcase mr-1"></i>Active Jobs
+            </div>
+        </div>
+
+        <div class="metric-card rounded-xl p-6 text-center" style="animation-delay: 0.2s;">
+            <div class="text-3xl font-bold mb-2">{{ stats.recent_matches }}</div>
+            <div class="text-sm opacity-90">
+                <i class="fas fa-heart mr-1"></i>Recent Matches
+            </div>
+        </div>
+
+        <div class="metric-card rounded-xl p-6 text-center" style="animation-delay: 0.3s;">
+            <div class="text-3xl font-bold mb-2">{{ stats.active_sessions }}</div>
+            <div class="text-sm opacity-90">
+                <i class="fas fa-users mr-1"></i>Active Sessions
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Status Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-cogs text-blue-600 mr-3"></i>
+                System Features
+            </h2>
+
+            <div class="space-y-4">
+                <div class="feature-card flex items-center justify-between p-4 border rounded-lg {% if features.pdf_processing %}border-green-200 bg-green-50{% else %}border-gray-200{% endif %}">
+                    <div class="flex items-center">
+                        <i class="fas fa-file-pdf text-red-500 text-xl mr-3"></i>
+                        <div>
+                            <div class="font-semibold text-gray-800">PDF Processing</div>
+                            <div class="text-sm text-gray-600">Smart resume parsing and field extraction</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        {% if features.pdf_processing %}
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-check mr-1"></i>Active
+                        </span>
+                        {% else %}
+                        <span class="bg-gray-400 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-pause mr-1"></i>Disabled
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="feature-card flex items-center justify-between p-4 border rounded-lg {% if features.multi_modal_similarity %}border-green-200 bg-green-50{% else %}border-gray-200{% endif %}">
+                    <div class="flex items-center">
+                        <i class="fas fa-brain text-purple-500 text-xl mr-3"></i>
+                        <div>
+                            <div class="font-semibold text-gray-800">Multi-Modal AI Matching</div>
+                            <div class="text-sm text-gray-600">Advanced similarity algorithms and scoring</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        {% if features.multi_modal_similarity %}
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-check mr-1"></i>Active
+                        </span>
+                        {% else %}
+                        <span class="bg-gray-400 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-pause mr-1"></i>Disabled
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="feature-card flex items-center justify-between p-4 border rounded-lg {% if features.job_url_parsing %}border-green-200 bg-green-50{% else %}border-gray-200{% endif %}">
+                    <div class="flex items-center">
+                        <i class="fas fa-globe text-blue-500 text-xl mr-3"></i>
+                        <div>
+                            <div class="font-semibold text-gray-800">Job URL Scraping</div>
+                            <div class="text-sm text-gray-600">Extract job details from LinkedIn, Indeed, etc.</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        {% if features.job_url_parsing %}
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-check mr-1"></i>Active
+                        </span>
+                        {% else %}
+                        <span class="bg-gray-400 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-pause mr-1"></i>Disabled
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="feature-card flex items-center justify-between p-4 border rounded-lg {% if features.llm_integration %}border-green-200 bg-green-50{% else %}border-gray-200{% endif %}">
+                    <div class="flex items-center">
+                        <i class="fas fa-robot text-indigo-500 text-xl mr-3"></i>
+                        <div>
+                            <div class="font-semibold text-gray-800">LLM Integration</div>
+                            <div class="text-sm text-gray-600">AI-powered insights and recommendations</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        {% if features.llm_integration %}
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-check mr-1"></i>Active
+                        </span>
+                        {% else %}
+                        <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-key mr-1"></i>Config Required
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="feature-card flex items-center justify-between p-4 border rounded-lg {% if features.interview_ratings %}border-green-200 bg-green-50{% else %}border-gray-200{% endif %}">
+                    <div class="flex items-center">
+                        <i class="fas fa-star text-yellow-500 text-xl mr-3"></i>
+                        <div>
+                            <div class="font-semibold text-gray-800">Interview Rating System</div>
+                            <div class="text-sm text-gray-600">5-point interview feedback integration</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        {% if features.interview_ratings %}
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-check mr-1"></i>Active
+                        </span>
+                        {% else %}
+                        <span class="bg-gray-400 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-pause mr-1"></i>Disabled
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Panel -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-bolt text-yellow-500 mr-3"></i>
+                Quick Actions
+            </h2>
+
+            <div class="space-y-4">
+                {% if features.pdf_processing %}
+                <div class="border-2 border-dashed border-blue-300 rounded-lg p-8 text-center drop-zone hover:border-blue-500 transition-colors">
+                    <i class="fas fa-cloud-upload-alt text-blue-500 text-4xl mb-4"></i>
+                    <div class="text-lg font-semibold text-gray-700 mb-2">Drop Resume Files Here</div>
+                    <div class="text-sm text-gray-500 mb-4">Supports PDF files up to 50MB</div>
+                    <input type="file" id="resume-upload" accept=".pdf" multiple class="hidden">
+                    <button onclick="document.getElementById('resume-upload').click()"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                        Browse Files
+                    </button>
+                </div>
+                {% endif %}
+
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="/dashboard/resumes" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-4 rounded-lg text-center hover:from-purple-600 hover:to-pink-600 transition-all transform hover:scale-105">
+                        <i class="fas fa-users text-2xl mb-2"></i>
+                        <div class="font-semibold">Browse Resumes</div>
+                        <div class="text-sm opacity-90">{{ stats.total_resumes }} available</div>
+                    </a>
+
+                    <a href="/dashboard/jobs" class="bg-gradient-to-r from-green-500 to-teal-500 text-white p-4 rounded-lg text-center hover:from-green-600 hover:to-teal-600 transition-all transform hover:scale-105">
+                        <i class="fas fa-briefcase text-2xl mb-2"></i>
+                        <div class="font-semibold">View Jobs</div>
+                        <div class="text-sm opacity-90">{{ stats.total_jobs }} positions</div>
+                    </a>
+                </div>
+
+                {% if features.llm_integration %}
+                <a href="/api/v1/llm/interface" target="_blank" class="block bg-gradient-to-r from-indigo-500 to-purple-500 text-white p-4 rounded-lg hover:from-indigo-600 hover:to-purple-600 transition-all transform hover:scale-105">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="font-semibold flex items-center">
+                                <i class="fas fa-magic mr-2"></i>AI Assistant
+                            </div>
+                            <div class="text-sm opacity-90">Get AI-powered insights and recommendations</div>
+                        </div>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    {% if recent_resumes or recent_jobs %}
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+            <i class="fas fa-clock text-gray-500 mr-3"></i>
+            Recent Activity
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {% if recent_resumes %}
+            <div>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Latest Resumes</h3>
+                <div class="space-y-3">
+                    {% for resume in recent_resumes %}
+                    <div class="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold mr-3">
+                                {{ resume.full_name[0] if resume.full_name else 'U' }}
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-800">{{ resume.full_name or 'Unknown' }}</div>
+                                <div class="text-sm text-gray-500">{{ resume.title or 'No title specified' }}</div>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            <i class="fas fa-calendar mr-1"></i>Recent
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if recent_jobs %}
+            <div>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Latest Jobs</h3>
+                <div class="space-y-3">
+                    {% for job in recent_jobs %}
+                    <div class="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-semibold mr-3">
+                                {{ job.company[0] if job.company else 'C' }}
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-800">{{ job.title or 'Unknown Position' }}</div>
+                                <div class="text-sm text-gray-500">{{ job.company or 'Unknown Company' }}</div>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            <i class="fas fa-calendar mr-1"></i>Recent
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    // Handle file upload for resume drop zone
+    document.getElementById('resume-upload').addEventListener('change', function(e) {
+        handleFiles(e.target.files, document.querySelector('.drop-zone'));
+    });
+</script>
+{% endblock %}

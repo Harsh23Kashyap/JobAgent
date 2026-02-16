@@ -1,0 +1,25 @@
+{
+  "job_id": "test_job_001",
+  "title": "Software Engineer",
+  "company": "Test Corp",
+  "location": "Test City",
+  "description": "Test job description",
+  "employment_type": "full_time",
+  "experience_level": "mid",
+  "required_skills": [
+    "Python",
+    "FastAPI"
+  ],
+  "preferred_skills": [],
+  "min_years_experience": 2,
+  "education_requirements": null,
+  "remote_work_policy": null,
+  "salary_min": 70000,
+  "salary_max": 90000,
+  "currency": "USD",
+  "posted_at": "2026-02-16T04:15:51.708451",
+  "created_at": "2026-02-16T04:15:51.708452",
+  "updated_at": "2026-02-16T04:15:51.708452",
+  "scraped_from_url": null,
+  "last_scraped_at": null
+}
