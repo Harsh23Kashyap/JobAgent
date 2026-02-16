@@ -1,0 +1,129 @@
+{
+  "salary_bands": {
+    "entry_level": {
+      "min_experience": 0,
+      "max_experience": 2,
+      "base_salary_ranges": {
+        "software_engineer": {"min": 60000, "max": 85000},
+        "data_analyst": {"min": 55000, "max": 75000},
+        "product_manager": {"min": 70000, "max": 95000},
+        "designer": {"min": 50000, "max": 70000},
+        "marketing_specialist": {"min": 45000, "max": 65000}
+      }
+    },
+    "mid_level": {
+      "min_experience": 3,
+      "max_experience": 7,
+      "base_salary_ranges": {
+        "software_engineer": {"min": 85000, "max": 130000},
+        "data_analyst": {"min": 75000, "max": 110000},
+        "product_manager": {"min": 95000, "max": 140000},
+        "designer": {"min": 70000, "max": 100000},
+        "marketing_specialist": {"min": 65000, "max": 95000}
+      }
+    },
+    "senior_level": {
+      "min_experience": 8,
+      "max_experience": 15,
+      "base_salary_ranges": {
+        "software_engineer": {"min": 130000, "max": 180000},
+        "data_analyst": {"min": 110000, "max": 150000},
+        "product_manager": {"min": 140000, "max": 200000},
+        "designer": {"min": 100000, "max": 140000},
+        "marketing_specialist": {"min": 95000, "max": 130000}
+      }
+    },
+    "executive_level": {
+      "min_experience": 15,
+      "max_experience": 50,
+      "base_salary_ranges": {
+        "software_engineer": {"min": 180000, "max": 300000},
+        "data_analyst": {"min": 150000, "max": 220000},
+        "product_manager": {"min": 200000, "max": 350000},
+        "designer": {"min": 140000, "max": 200000},
+        "marketing_specialist": {"min": 130000, "max": 180000}
+      }
+    }
+  },
+  "location_adjustments": {
+    "san_francisco": {"multiplier": 1.4, "description": "High cost of living adjustment"},
+    "new_york": {"multiplier": 1.3, "description": "High cost of living adjustment"},
+    "seattle": {"multiplier": 1.25, "description": "Above average cost of living"},
+    "austin": {"multiplier": 1.15, "description": "Growing tech hub adjustment"},
+    "chicago": {"multiplier": 1.1, "description": "Major city adjustment"},
+    "remote": {"multiplier": 0.95, "description": "Remote work slight reduction"},
+    "other": {"multiplier": 1.0, "description": "Base salary, no adjustment"}
+  },
+  "skills_premium": {
+    "high_demand": {
+      "skills": ["machine_learning", "ai", "blockchain", "cloud_architecture", "devops", "cybersecurity"],
+      "premium_percentage": 15,
+      "description": "High-demand skills premium"
+    },
+    "emerging": {
+      "skills": ["kubernetes", "microservices", "react", "typescript", "aws", "docker"],
+      "premium_percentage": 10,
+      "description": "Emerging technology skills premium"
+    },
+    "standard": {
+      "skills": ["java", "python", "javascript", "sql", "git"],
+      "premium_percentage": 5,
+      "description": "Standard skills premium"
+    }
+  },
+  "negotiation_parameters": {
+    "flexibility_ranges": {
+      "salary": {
+        "min_flexibility_percent": 5,
+        "max_flexibility_percent": 20,
+        "typical_flexibility_percent": 10
+      },
+      "start_date": {
+        "min_days": 14,
+        "max_days": 90,
+        "typical_days": 30
+      },
+      "remote_work": {
+        "full_remote_companies_percent": 25,
+        "hybrid_companies_percent": 60,
+        "office_only_percent": 15
+      }
+    },
+    "negotiation_rounds": {
+      "max_rounds": 3,
+      "typical_rounds": 2,
+      "timeout_per_round_minutes": 5
+    }
+  },
+  "market_data": {
+    "inflation_adjustment": {
+      "annual_rate": 0.03,
+      "last_updated": "2024-02-16",
+      "next_update_due": "2024-08-16"
+    },
+    "supply_demand": {
+      "software_engineer": {"demand": "high", "supply": "medium"},
+      "data_scientist": {"demand": "very_high", "supply": "low"},
+      "product_manager": {"demand": "high", "supply": "medium"},
+      "designer": {"demand": "medium", "supply": "medium"},
+      "marketing_specialist": {"demand": "medium", "supply": "high"}
+    }
+  },
+  "validation_rules": {
+    "salary_reasonableness": {
+      "min_global_salary": 20000,
+      "max_global_salary": 1000000,
+      "error_message": "Salary must be between $20,000 and $1,000,000"
+    },
+    "experience_salary_consistency": {
+      "rule": "higher experience levels should have higher salary ranges",
+      "validation_function": "validate_experience_salary_alignment"
+    }
+  },
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2024-02-16",
+    "data_sources": ["Bureau of Labor Statistics", "Glassdoor", "LinkedIn Salary Insights"],
+    "description": "Salary configuration and market data for Resume Matcher system"
+  }
+}

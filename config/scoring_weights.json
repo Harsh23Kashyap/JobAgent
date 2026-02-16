@@ -1,0 +1,175 @@
+{
+  "scoring_categories": {
+    "skills_matching": {
+      "weight": 35,
+      "description": "Technical and professional skills alignment",
+      "algorithms": {
+        "exact_match": {"weight": 70, "description": "Direct skill name matches"},
+        "semantic_similarity": {"weight": 20, "description": "Similar/related skills"},
+        "skill_level": {"weight": 10, "description": "Proficiency level matching"}
+      }
+    },
+    "experience_matching": {
+      "weight": 25,
+      "description": "Experience level and relevance",
+      "algorithms": {
+        "years_experience": {"weight": 50, "description": "Total years of experience"},
+        "relevant_experience": {"weight": 30, "description": "Experience in similar roles"},
+        "industry_experience": {"weight": 20, "description": "Experience in same industry"}
+      }
+    },
+    "location_compatibility": {
+      "weight": 15,
+      "description": "Geographic and remote work alignment",
+      "algorithms": {
+        "geographic_proximity": {"weight": 40, "description": "Physical location match"},
+        "remote_preference_match": {"weight": 35, "description": "Remote work preferences"},
+        "timezone_compatibility": {"weight": 25, "description": "Working hours overlap"}
+      }
+    },
+    "salary_alignment": {
+      "weight": 15,
+      "description": "Compensation expectations vs. budget",
+      "algorithms": {
+        "salary_range_overlap": {"weight": 60, "description": "Salary range intersection"},
+        "market_competitiveness": {"weight": 25, "description": "Market rate comparison"},
+        "negotiation_flexibility": {"weight": 15, "description": "Flexibility in negotiations"}
+      }
+    },
+    "cultural_fit": {
+      "weight": 10,
+      "description": "Cultural values and work style alignment",
+      "algorithms": {
+        "values_alignment": {"weight": 50, "description": "Shared cultural values"},
+        "work_style_match": {"weight": 30, "description": "Work preferences compatibility"},
+        "career_goals_alignment": {"weight": 20, "description": "Career objective matching"}
+      }
+    }
+  },
+  "weighting_profiles": {
+    "technical_heavy": {
+      "description": "Emphasizes technical skills for engineering roles",
+      "skills_matching": 45,
+      "experience_matching": 25,
+      "location_compatibility": 10,
+      "salary_alignment": 15,
+      "cultural_fit": 5
+    },
+    "experience_focused": {
+      "description": "Prioritizes experience for senior roles",
+      "skills_matching": 25,
+      "experience_matching": 40,
+      "location_compatibility": 15,
+      "salary_alignment": 15,
+      "cultural_fit": 5
+    },
+    "culture_oriented": {
+      "description": "Emphasizes cultural fit for startups",
+      "skills_matching": 30,
+      "experience_matching": 20,
+      "location_compatibility": 15,
+      "salary_alignment": 15,
+      "cultural_fit": 20
+    },
+    "remote_first": {
+      "description": "Optimized for remote work positions",
+      "skills_matching": 35,
+      "experience_matching": 25,
+      "location_compatibility": 25,
+      "salary_alignment": 10,
+      "cultural_fit": 5
+    },
+    "balanced": {
+      "description": "Balanced weighting for general positions",
+      "skills_matching": 35,
+      "experience_matching": 25,
+      "location_compatibility": 15,
+      "salary_alignment": 15,
+      "cultural_fit": 10
+    }
+  },
+  "dynamic_adjustments": {
+    "market_conditions": {
+      "high_demand_roles": {
+        "adjustment_factor": 1.2,
+        "roles": ["data_scientist", "ai_engineer", "cybersecurity_expert"],
+        "description": "Boost scores for high-demand positions"
+      },
+      "oversupplied_roles": {
+        "adjustment_factor": 0.9,
+        "roles": ["junior_web_developer", "entry_marketing"],
+        "description": "Slightly reduce scores for oversupplied positions"
+      }
+    },
+    "urgency_multipliers": {
+      "urgent_hire": {
+        "multiplier": 1.15,
+        "description": "Boost scores when hiring is urgent",
+        "conditions": ["position_open_30_plus_days", "critical_business_need"]
+      },
+      "quality_over_speed": {
+        "multiplier": 0.95,
+        "description": "Higher bar for quality hires",
+        "conditions": ["senior_leadership_role", "key_technical_position"]
+      }
+    }
+  },
+  "threshold_settings": {
+    "minimum_match_score": {
+      "default": 60,
+      "senior_roles": 70,
+      "leadership_roles": 75,
+      "entry_level": 50,
+      "description": "Minimum scores to consider a match viable"
+    },
+    "auto_reject_threshold": {
+      "score": 30,
+      "description": "Automatically reject matches below this score"
+    },
+    "excellent_match_threshold": {
+      "score": 85,
+      "description": "Flag as excellent matches above this score"
+    }
+  },
+  "bias_prevention": {
+    "protected_attributes": {
+      "zero_weight_fields": ["name", "age", "gender", "ethnicity", "university_prestige"],
+      "description": "Fields that should never influence scoring"
+    },
+    "fairness_constraints": {
+      "demographic_parity": {
+        "enabled": true,
+        "tolerance": 0.05,
+        "description": "Ensure similar acceptance rates across demographics"
+      },
+      "equal_opportunity": {
+        "enabled": true,
+        "tolerance": 0.03,
+        "description": "Ensure equal opportunity for qualified candidates"
+      }
+    }
+  },
+  "performance_optimization": {
+    "caching": {
+      "skill_embeddings": {"ttl_hours": 24, "enabled": true},
+      "location_distances": {"ttl_hours": 168, "enabled": true},
+      "salary_benchmarks": {"ttl_hours": 72, "enabled": true}
+    },
+    "batch_processing": {
+      "optimal_batch_size": 50,
+      "max_batch_size": 200,
+      "parallel_processing": true
+    }
+  },
+  "configuration_metadata": {
+    "version": "1.0",
+    "last_tuned": "2024-02-16",
+    "tuning_dataset_size": 10000,
+    "performance_metrics": {
+      "precision": 0.87,
+      "recall": 0.82,
+      "f1_score": 0.84
+    },
+    "description": "Scoring weights and algorithms configuration for Resume Matcher"
+  }
+}

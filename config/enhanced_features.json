@@ -1,0 +1,266 @@
+{
+  "version": "2.0.0",
+  "metadata": {
+    "created_by": "system",
+    "created_at": "2024-01-16T00:00:00Z",
+    "environment": "production",
+    "description": "Enhanced features configuration with all advanced capabilities"
+  },
+
+  "features": {
+    "redis_integration": false,
+    "pdf_processing": true,
+    "multi_modal_similarity": true,
+    "job_url_parsing": true,
+    "llm_integration": false,
+    "interview_ratings": false,
+    "job_suggestions": true,
+    "enhanced_ui": true,
+    "file_upload": true,
+    "web_scraping": true
+  },
+
+  "redis_config": {
+    "enabled": false,
+    "host": "localhost",
+    "port": 6379,
+    "db": 0,
+    "password": null,
+    "connection_pool_size": 20,
+    "socket_timeout": 30,
+    "retry_attempts": 3,
+    "fallback_to_memory": true
+  },
+
+  "pdf_processing_config": {
+    "enabled": true,
+    "max_file_size_mb": 50,
+    "allowed_formats": ["pdf"],
+    "ocr_enabled": true,
+    "ocr_languages": ["eng"],
+    "text_extraction_timeout": 300,
+    "field_extraction_confidence_threshold": 0.7,
+    "supported_fields": [
+      "name", "email", "phone", "skills", "experience",
+      "education", "certifications", "location", "summary"
+    ]
+  },
+
+  "similarity_config": {
+    "enabled": true,
+    "aggregation_method": "weighted_average",
+    "methods": {
+      "semantic": {
+        "enabled": true,
+        "weight": 0.30,
+        "description": "Semantic similarity using embeddings"
+      },
+      "keyword": {
+        "enabled": true,
+        "weight": 0.20,
+        "description": "Keyword-based TF-IDF similarity"
+      },
+      "skills": {
+        "enabled": true,
+        "weight": 0.25,
+        "description": "Skills overlap using Jaccard similarity"
+      },
+      "experience": {
+        "enabled": true,
+        "weight": 0.15,
+        "description": "Experience level matching with Gaussian similarity"
+      },
+      "location": {
+        "enabled": true,
+        "weight": 0.05,
+        "description": "Geographic and remote work compatibility"
+      },
+      "salary": {
+        "enabled": true,
+        "weight": 0.05,
+        "description": "Salary range alignment"
+      }
+    },
+    "confidence_intervals": true,
+    "cache_similarities": true,
+    "cache_ttl_hours": 24
+  },
+
+  "job_parsing_config": {
+    "enabled": true,
+    "supported_sites": [
+      "linkedin.com",
+      "indeed.com",
+      "glassdoor.com",
+      "angellist.com",
+      "stackoverflow.com",
+      "monster.com"
+    ],
+    "rate_limiting": {
+      "requests_per_minute": 10,
+      "delay_between_requests": 2,
+      "max_retries": 3,
+      "backoff_factor": 2
+    },
+    "selenium_config": {
+      "headless": true,
+      "timeout": 30,
+      "window_size": [1920, 1080],
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    },
+    "content_extraction": {
+      "clean_html": true,
+      "extract_structured_data": true,
+      "validate_extracted_fields": true
+    }
+  },
+
+  "llm_config": {
+    "enabled": false,
+    "primary_provider": "openai",
+    "fallback_provider": "gemini",
+    "cost_controls": {
+      "max_tokens_per_day": 10000,
+      "max_tokens_per_request": 1000,
+      "max_requests_per_hour": 100
+    },
+    "caching": {
+      "enabled": true,
+      "ttl_hours": 168,
+      "cache_key_fields": ["input_hash", "model", "temperature"]
+    },
+    "providers": {
+      "openai": {
+        "model": "gpt-3.5-turbo",
+        "temperature": 0.3,
+        "max_tokens": 500,
+        "timeout": 30
+      },
+      "gemini": {
+        "model": "gemini-pro",
+        "temperature": 0.3,
+        "max_tokens": 500,
+        "timeout": 30
+      }
+    },
+    "use_cases": {
+      "match_justification": true,
+      "resume_improvement": true,
+      "skills_gap_analysis": true,
+      "career_suggestions": true,
+      "job_description_enhancement": false
+    }
+  },
+
+  "interview_rating_config": {
+    "enabled": false,
+    "rating_scale": {
+      "strong_hire": 5,
+      "hire": 4,
+      "lean_hire": 3,
+      "lean_no_hire": 2,
+      "no_hire": 1
+    },
+    "rating_impact": {
+      "score_multiplier_strong_hire": 1.2,
+      "score_multiplier_hire": 1.1,
+      "score_multiplier_lean_hire": 1.0,
+      "score_multiplier_lean_no_hire": 0.9,
+      "score_multiplier_no_hire": 0.8
+    },
+    "tracking": {
+      "interviewer_calibration": true,
+      "success_correlation": true,
+      "bias_detection": true
+    }
+  },
+
+  "job_suggestions_config": {
+    "enabled": true,
+    "algorithms": {
+      "collaborative_filtering": {
+        "enabled": true,
+        "weight": 0.4,
+        "min_similar_users": 5
+      },
+      "content_based": {
+        "enabled": true,
+        "weight": 0.3,
+        "similarity_threshold": 0.7
+      },
+      "career_progression": {
+        "enabled": true,
+        "weight": 0.2,
+        "progression_models": ["linear", "skill_based", "industry_specific"]
+      },
+      "trending": {
+        "enabled": true,
+        "weight": 0.1,
+        "time_window_days": 30
+      }
+    },
+    "personalization": {
+      "use_interaction_history": true,
+      "user_feedback_weight": 0.3,
+      "recency_decay": 0.1
+    },
+    "ranking_factors": {
+      "match_score": 0.4,
+      "salary_growth": 0.2,
+      "company_rating": 0.2,
+      "career_growth": 0.2
+    }
+  },
+
+  "performance_config": {
+    "async_processing": true,
+    "batch_processing": {
+      "enabled": true,
+      "batch_size": 50,
+      "max_concurrent_batches": 5
+    },
+    "caching": {
+      "similarity_scores": true,
+      "parsed_resumes": true,
+      "job_extractions": true,
+      "llm_responses": true
+    },
+    "monitoring": {
+      "performance_metrics": true,
+      "error_tracking": true,
+      "usage_analytics": true
+    }
+  },
+
+  "security_config": {
+    "file_upload": {
+      "virus_scanning": false,
+      "file_type_validation": true,
+      "size_limits": true,
+      "quarantine_suspicious_files": true
+    },
+    "web_scraping": {
+      "respect_robots_txt": true,
+      "use_proxy_rotation": false,
+      "captcha_detection": true
+    },
+    "data_privacy": {
+      "anonymize_logs": true,
+      "encrypt_sensitive_data": false,
+      "gdpr_compliance": true
+    }
+  },
+
+  "validation_rules": {
+    "feature_dependencies": {
+      "job_suggestions": ["multi_modal_similarity"],
+      "llm_integration": ["pdf_processing", "job_url_parsing"],
+      "interview_ratings": ["multi_modal_similarity"]
+    },
+    "performance_requirements": {
+      "max_pdf_processing_time": 60,
+      "max_similarity_calculation_time": 5,
+      "max_job_parsing_time": 30
+    }
+  }
+}

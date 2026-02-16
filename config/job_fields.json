@@ -1,0 +1,262 @@
+{
+  "fields": {
+    "basic_info": {
+      "job_id": {
+        "type": "string",
+        "required": true,
+        "validation": "^[a-zA-Z0-9_-]+$",
+        "description": "Unique identifier for the job",
+        "weight": 0
+      },
+      "title": {
+        "type": "string",
+        "required": true,
+        "min_length": 5,
+        "max_length": 200,
+        "description": "Job title",
+        "weight": 10
+      },
+      "company": {
+        "type": "string",
+        "required": true,
+        "min_length": 2,
+        "max_length": 100,
+        "description": "Company name",
+        "weight": 8
+      },
+      "department": {
+        "type": "string",
+        "required": false,
+        "max_length": 100,
+        "description": "Department or team",
+        "weight": 5
+      },
+      "location": {
+        "type": "string",
+        "required": true,
+        "max_length": 200,
+        "description": "Job location",
+        "weight": 15
+      }
+    },
+    "requirements": {
+      "required_skills": {
+        "type": "array",
+        "required": true,
+        "min_items": 1,
+        "max_items": 30,
+        "items": {"type": "string"},
+        "description": "Essential technical skills",
+        "weight": 35
+      },
+      "nice_to_have_skills": {
+        "type": "array",
+        "required": false,
+        "max_items": 20,
+        "items": {"type": "string"},
+        "description": "Preferred but not required skills",
+        "weight": 15
+      },
+      "experience_required": {
+        "type": "integer",
+        "required": true,
+        "min_value": 0,
+        "max_value": 30,
+        "description": "Minimum years of experience required",
+        "weight": 25
+      },
+      "education_level": {
+        "type": "enum",
+        "required": false,
+        "values": ["high_school", "associate", "bachelor", "master", "phd", "equivalent_experience"],
+        "description": "Minimum education requirement",
+        "weight": 12
+      },
+      "certifications_required": {
+        "type": "array",
+        "required": false,
+        "items": {"type": "string"},
+        "description": "Required professional certifications",
+        "weight": 10
+      }
+    },
+    "compensation": {
+      "salary_range_min": {
+        "type": "integer",
+        "required": true,
+        "min_value": 0,
+        "max_value": 2000000,
+        "description": "Minimum salary offer",
+        "weight": 20
+      },
+      "salary_range_max": {
+        "type": "integer",
+        "required": true,
+        "min_value": 0,
+        "max_value": 2000000,
+        "description": "Maximum salary offer",
+        "weight": 20
+      },
+      "benefits": {
+        "type": "array",
+        "required": false,
+        "items": {"type": "string"},
+        "description": "Available benefits package",
+        "weight": 12
+      },
+      "equity_offered": {
+        "type": "boolean",
+        "required": false,
+        "description": "Equity/stock options available",
+        "weight": 8
+      },
+      "bonus_structure": {
+        "type": "string",
+        "required": false,
+        "max_length": 500,
+        "description": "Bonus and incentive structure",
+        "weight": 6
+      }
+    },
+    "work_environment": {
+      "remote_work_policy": {
+        "type": "enum",
+        "required": true,
+        "values": ["fully_remote", "hybrid", "on_site", "flexible"],
+        "description": "Remote work policy",
+        "weight": 15
+      },
+      "company_size": {
+        "type": "enum",
+        "required": false,
+        "values": ["startup_1_10", "small_11_50", "medium_51_200", "large_201_1000", "enterprise_1000_plus"],
+        "description": "Company size category",
+        "weight": 8
+      },
+      "company_culture": {
+        "type": "array",
+        "required": false,
+        "items": {"type": "string"},
+        "description": "Company culture attributes",
+        "weight": 10
+      },
+      "work_schedule": {
+        "type": "string",
+        "required": false,
+        "max_length": 200,
+        "description": "Work schedule and hours",
+        "weight": 8
+      }
+    },
+    "growth_opportunities": {
+      "career_progression": {
+        "type": "string",
+        "required": false,
+        "max_length": 1000,
+        "description": "Career advancement opportunities",
+        "weight": 12
+      },
+      "training_budget": {
+        "type": "integer",
+        "required": false,
+        "min_value": 0,
+        "max_value": 100000,
+        "description": "Annual training and development budget",
+        "weight": 8
+      },
+      "mentorship_available": {
+        "type": "boolean",
+        "required": false,
+        "description": "Mentorship programs available",
+        "weight": 6
+      },
+      "conference_attendance": {
+        "type": "boolean",
+        "required": false,
+        "description": "Conference and event attendance support",
+        "weight": 5
+      }
+    },
+    "job_details": {
+      "description": {
+        "type": "text",
+        "required": true,
+        "min_length": 100,
+        "max_length": 5000,
+        "description": "Detailed job description",
+        "weight": 15
+      },
+      "responsibilities": {
+        "type": "array",
+        "required": false,
+        "items": {"type": "string"},
+        "description": "Key job responsibilities",
+        "weight": 12
+      },
+      "team_size": {
+        "type": "integer",
+        "required": false,
+        "min_value": 1,
+        "max_value": 1000,
+        "description": "Size of the team",
+        "weight": 5
+      },
+      "reporting_structure": {
+        "type": "string",
+        "required": false,
+        "max_length": 300,
+        "description": "Reporting hierarchy and structure",
+        "weight": 5
+      }
+    }
+  },
+  "validation_rules": {
+    "salary_range_validation": {
+      "rule": "salary_range_max > salary_range_min",
+      "error_message": "Maximum salary must be greater than minimum salary"
+    },
+    "skills_requirements_consistency": {
+      "rule": "len(required_skills) >= 1 AND (experience_required == 0 OR len(required_skills) >= 2)",
+      "error_message": "Jobs requiring experience should have at least 2 required skills"
+    },
+    "remote_policy_consistency": {
+      "rule": "remote_work_policy in ['fully_remote', 'hybrid', 'on_site', 'flexible']",
+      "error_message": "Invalid remote work policy specified"
+    }
+  },
+  "scoring_weights": {
+    "total_weight": 100,
+    "categories": {
+      "skills_match": 40,
+      "experience_alignment": 25,
+      "location_match": 15,
+      "salary_competitiveness": 12,
+      "culture_fit": 8
+    }
+  },
+  "matching_algorithms": {
+    "skills_matching": {
+      "algorithm": "weighted_jaccard",
+      "required_skills_weight": 80,
+      "nice_to_have_weight": 20,
+      "minimum_threshold": 0.3
+    },
+    "experience_matching": {
+      "algorithm": "experience_level_scoring",
+      "exact_match_bonus": 10,
+      "over_qualified_penalty": 5,
+      "under_qualified_penalty": 15
+    },
+    "salary_matching": {
+      "algorithm": "overlap_percentage",
+      "perfect_overlap_score": 100,
+      "no_overlap_score": 0,
+      "partial_overlap_scaling": "linear"
+    }
+  },
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2024-02-16",
+    "description": "Job field configuration for Resume Matcher system"
+  }
+}
