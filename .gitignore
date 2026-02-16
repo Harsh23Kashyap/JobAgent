@@ -20,9 +20,19 @@ secrets/
 # IDE and editor
 .idea/
 .vscode/
+.claude/
 *.swp
 *.swo
 *~
+
+# macOS resource forks and metadata
+Icon
+Icon*
+
+# Empty/legacy directories (duplicate of src/fairness, src/matching)
+src/core/fairness/
+src/core/matching/
+src/core/negotiation/
 
 # OS files
 .DS_Store
