@@ -1,0 +1,12 @@
+chromadb
+sentence-transformers
+fastapi
+uvicorn
+pydantic
+redis
+numpy
+scikit-learn
+python-multipart
+jinja2
+aiofiles
+websockets

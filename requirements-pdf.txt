@@ -1,0 +1,8 @@
+# PDF Processing Dependencies
+PyMuPDF>=1.23.8                # PDF text extraction (fitz)
+pytesseract>=0.3.10             # OCR engine Python wrapper
+Pillow>=10.1.0                  # Image processing for OCR
+python-multipart>=0.0.6         # File upload support in FastAPI
+
+# Optional but recommended for better OCR
+opencv-python>=4.8.1.78         # Image preprocessing for OCR
